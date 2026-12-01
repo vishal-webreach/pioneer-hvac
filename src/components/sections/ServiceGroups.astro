@@ -5,51 +5,104 @@ import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
 
-const serviceGroups = await getServiceGroups();
+interface GroupContent {
+  heading: string;
+  text: string;
+  /** Name of each service, with the id of the service page it links to. */
+  services: { name: string; id: string }[];
+}
+
+/** Wording of each category's section, by category id. */
+const content: Record<string, GroupContent> = {
+  'residential-hvac': {
+    heading: 'Comfort at Home Starts With Service You Can Trust.',
+    text: "Your home's heating and cooling system is too important to leave to guesswork. Whether your air conditioner stops working in summer, your heater struggles in winter or your equipment needs replacement, our team helps you understand what's happening and what should be done.",
+    services: [
+      { name: 'Emergency HVAC Repair', id: 'emergency-hvac' },
+      { name: 'AC Repair', id: 'ac-repair' },
+      { name: 'Heating Repair', id: 'heating-and-cooling' },
+      { name: 'Heating & Cooling System Installation', id: 'heating-and-cooling' },
+      { name: 'HVAC Replacement', id: 'heating-and-cooling' },
+      { name: 'Preventive Maintenance', id: 'heating-and-cooling' },
+    ],
+  },
+  'commercial-hvac': {
+    heading: 'Dependable HVAC for the Places Where Business Happens.',
+    text: 'A comfortable commercial environment matters to employees, customers and daily operations. Pioneer provides commercial heating and cooling services designed to help businesses maintain reliable indoor comfort.',
+    services: [
+      { name: 'Commercial HVAC Design & Build', id: 'design-build' },
+      { name: 'Commercial HVAC Installation', id: 'design-build' },
+      { name: 'Emergency HVAC Service', id: 'commercial-emergency-service' },
+      { name: 'Commercial HVAC Maintenance', id: 'hvac-maintenance' },
+    ],
+  },
+  'hvac-contracts': {
+    heading: 'Plan Ahead. Maintain Performance. Reduce Unexpected Problems.',
+    text: 'Routine maintenance helps identify developing issues before they become larger problems. Our HVAC maintenance and service agreement options help homeowners and businesses maintain their equipment through planned inspections and service.',
+    services: [
+      { name: 'HVAC Maintenance Plans', id: 'maintenance-plans' },
+      { name: 'HVAC Service Agreements', id: 'service-agreements' },
+      { name: 'Priority Response Options', id: 'priority-response' },
+    ],
+  },
+};
+
+const groups = (await getServiceGroups()).flatMap(({ category, services }) => {
+  const group = content[category.id];
+  if (!group) return [];
+  const links = group.services.map(({ name, id }) => {
+    const service = services.find((item) => item.id === id);
+    return { name, href: (service && servicePath(category, service)) ?? categoryPath(category) };
+  });
+  return [{ category, heading: group.heading, text: group.text, links }];
+});
 ---
 
 {
-  serviceGroups.map(({ category, services }, index) => (
+  groups.map(({ category, heading, text, links }, index) => (
     <section class:list={['py-18 md:py-24', index % 2 === 1 && 'bg-soft']} id={category.id}>
-      <div class="wrap grid items-start gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-        <div>
-          <Eyebrow>Service {String(index + 1).padStart(2, '0')}</Eyebrow>
-          <h2 class="mb-3.5">{category.data.title}</h2>
-          <p class="mb-6.5">{category.data.summary}</p>
+      <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-18">
+        <!-- The photo changes sides from one section to the next -->
+        <div class:list={['relative', index % 2 === 0 ? 'pr-7 pb-7 md:order-last' : 'pb-7 pl-7']}>
+          <div
+            class:list={['absolute bottom-0 h-[70%] w-[62%] rounded-card bg-heat-cool', index % 2 === 0 ? 'right-0' : 'left-0']}
+            aria-hidden="true"
+          />
           <Image
             src={category.data.image}
             alt={category.data.imageAlt}
             widths={[320, category.data.image.width]}
-            sizes="(min-width: 901px) 480px, 100vw"
-            class="mb-6.5 aspect-16/10 w-full rounded-card object-cover"
+            sizes="(min-width: 901px) 540px, 100vw"
+            class="relative aspect-[4/3.4] w-full rounded-card object-cover"
           />
-          <div class="flex flex-wrap gap-3">
+        </div>
+
+        <div>
+          <Eyebrow>{category.data.title}</Eyebrow>
+          <h2 class="mb-4">{heading}</h2>
+          <p class="mb-6">{text}</p>
+          <ul class="mb-7.5 grid gap-x-6 border-t border-line sm:grid-cols-2">
+            {links.map((link) => (
+              <li class="border-b border-line">
+                <a
+                  href={link.href}
+                  class="flex h-full items-center gap-3 py-3 leading-snug font-semibold text-ink transition-colors duration-200 hover:text-accent"
+                >
+                  <Icon name="check" class="size-4.5 flex-none text-brand" />
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-wrap gap-3.5">
             <Button quote>
-              Get Free Quote <Icon name="arrow" />
+              Request Service <Icon name="arrow" />
             </Button>
-            <Button href={categoryPath(category)} variant="dark">
-              View {category.data.title}
+            <Button href={categoryPath(category)} variant="outline">
+              Explore {category.data.title}
             </Button>
           </div>
         </div>
-
-        <ul class="grid gap-4">
-          {services.map((service) => (
-            <li class="group relative rounded-card border border-line bg-white p-6 transition duration-250 hover:-translate-y-1 hover:border-transparent hover:shadow-card">
-              <h3 class="mb-2.5">{service.data.title}</h3>
-              <p class="text-[15px]">{service.data.summary}</p>
-              {servicePath(category, service) && (
-                <a
-                  href={servicePath(category, service)}
-                  class="mt-3.5 inline-flex items-center gap-2 text-[15px] font-bold text-ink transition-colors duration-200 after:absolute after:inset-0 hover:text-accent"
-                >
-                  Learn more<span class="sr-only"> about {service.data.title}</span>
-                  <Icon name="arrow" class="size-4.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   ))

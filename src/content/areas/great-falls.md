@@ -2,7 +2,7 @@
 name: Great Falls
 order: 16
 county: Fairfax County
-seoTitle: HVAC Services in Great Falls, VA | Pioneer Heating & Cooling
+seoTitle: HVAC Repair & Installation in Great Falls, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Great Falls, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 zipCodes:
   - "22066"
@@ -10,8 +10,6 @@ zipCodes:
 
 ## Local Heating and Cooling Service in Great Falls, VA
 
+Your home deserves professional heating and cooling care backed by honest recommendations. Pioneer HVAC provides HVAC repair, installation and maintenance services in Great Falls. We focus on workmanship, clear communication and solutions based on your equipment's actual requirements.
+
 Great Falls homes are often large, with multiple systems and zones that all need to work together.
-
-Whatever system you have, Pioneer Heating & Cooling can repair, maintain or replace it. We serve Great Falls homes and businesses 24 hours a day, 7 days a week, and work on all major brands and every type of unit.
-
-Call us or request a quote, and we will arrange a visit at a time that works for you. The estimate is free.

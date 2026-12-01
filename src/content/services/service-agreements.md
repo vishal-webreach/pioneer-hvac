@@ -1,26 +1,26 @@
 ---
 title: Service Agreements
-summary: A fixed agreement covering routine service and repairs, with predictable costs for your home or building.
+summary: Structured service arrangements designed to provide predictable maintenance and service support.
 category: hvac-contracts
 image: ../../assets/images/gallery/gallery-7.png
 imageAlt: Technician servicing an HVAC unit under a service agreement
 order: 2
 pageSlug: service-agreements
 heading: HVAC Service Agreements
-seoTitle: HVAC Service Agreements | Pioneer Heating & Cooling
-seoDescription: HVAC service agreements covering routine service and repairs for homes and businesses in Northern Virginia, with predictable costs.
-includesTitle: What a Service Agreement Covers
-includes:
-  - Routine service visits
-  - Repairs under agreed terms
-  - One point of contact for your system
-  - Service history kept on record
-  - Predictable costs
-  - Cover for homes or commercial buildings
+seoTitle: HVAC Service Agreements in Northern Virginia | Pioneer HVAC
+seoDescription: Learn about HVAC service agreements from Pioneer HVAC. Plan ongoing heating and cooling maintenance with a local service team.
+heroTitle: Know Your HVAC Service Plan Before You Need It.
+heroText: An HVAC service agreement helps you plan for the ongoing care of your heating and cooling equipment. Pioneer HVAC offers service agreement options for homeowners and commercial property customers.
+statement:
+  heading: Clear Terms. Clear Expectations.
+  paragraphs:
+    - We believe service agreements should be easy to understand. Before entering an agreement, customers should know what services are included, how frequently maintenance is performed, what repairs are covered or excluded, whether priority response applies, and the associated costs and terms.
+    - We'll explain the available agreement options so you can decide what works for your property.
+cta:
+  title: Looking for a Long-Term HVAC Service Partner?
+  text: Talk to Pioneer HVAC. Call (703) 420-5038.
 ---
 
-## One Agreement for Service and Repairs
+## A More Organized Approach to HVAC Care
 
-A service agreement sets out in advance how your heating and cooling system will be serviced and repaired, so you know what to expect and what it will cost.
-
-Pioneer Heating & Cooling offers service agreements for homes and commercial buildings in Ashburn and across Northern Virginia. Our Master Licensed technicians work on all major brands and every type of unit.
+Instead of waiting for problems to develop, a service agreement can help establish a planned maintenance and service relationship. Depending on the agreement, services may include scheduled maintenance, inspections and defined repair support.

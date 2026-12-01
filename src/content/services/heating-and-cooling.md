@@ -7,20 +7,37 @@ imageAlt: Heating and cooling service in Northern Virginia
 order: 3
 pageSlug: heating-cooling-repair
 heading: Heating & Cooling
-seoTitle: Heating & Cooling in Northern Virginia | Pioneer Heating & Cooling
-seoDescription: Year-round heating and cooling repair and maintenance for homes in Northern Virginia from Master Licensed technicians. Free estimates.
-includesTitle: Heating and Cooling Work We Do
-includes:
-  - Furnace and heat pump repair
-  - Air conditioner repair
-  - Seasonal system maintenance
-  - Thermostat problems
-  - Uneven heating or cooling between rooms
-  - System checks before summer and winter
+seoTitle: Heating & Cooling Services in Northern Virginia | Pioneer HVAC
+seoDescription: Heating and cooling repair, installation and maintenance in Northern Virginia. Pioneer HVAC delivers quality workmanship and honest recommendations.
+heroTitle: Year-Round Comfort Begins With Heating & Cooling You Can Trust.
+heroText: Your home's comfort shouldn't depend on whether your heating or cooling system decides to cooperate. Pioneer HVAC provides dependable heating and cooling services to keep your home comfortable through changing seasons.
+offeringsTitle: Our Heating and Cooling Services
+offerings:
+  - icon: flame
+    title: Heating Repair
+    text: We diagnose heating problems and recommend appropriate repairs to restore dependable warmth.
+  - icon: snow
+    title: Air Conditioning Repair
+    text: We identify cooling problems and work to restore comfortable indoor temperatures.
+    service: ac-repair
+  - icon: wrench
+    title: System Installation
+    text: When new equipment is necessary, we help you understand your installation options.
+  - icon: check
+    title: System Replacement
+    text: If your existing equipment is no longer a practical solution, we'll explain why replacement may be appropriate.
+  - icon: shield
+    title: Preventive Maintenance
+    text: Routine service helps identify potential issues and maintain system performance.
+statement:
+  heading: Honest Advice for Long-Term Comfort
+  paragraphs:
+    - We believe a heating or cooling system should be evaluated based on its actual condition and your property's needs. We won't recommend unnecessary work. We'll explain the available options and let you make the decision.
+cta:
+  title: Whatever the Season, Get Heating & Cooling Advice You Can Trust.
+  text: Call (703) 420-5038.
 ---
 
-## Year-Round Heating and Cooling for Your Home
+## One Team for Your Heating and Cooling Needs
 
-Your home relies on one system for comfort in every season. Pioneer Heating & Cooling repairs and maintains heating and cooling systems for homes in Ashburn and across Northern Virginia.
-
-Our Master Licensed technicians work on all major brands and every type of unit, and we are available 24 hours a day, 7 days a week when something goes wrong.
+From an air conditioner struggling through summer to a heating system that cannot keep up during winter, our team helps identify problems and recommend practical solutions. We work with all major brands and different types of HVAC equipment.

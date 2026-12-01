@@ -7,13 +7,58 @@
     "image": "../assets/images/services/heating-cooling.png",
     "imageAlt": "Residential HVAC service in Northern Virginia",
     "order": 1,
-    "seoTitle": "Residential HVAC in Northern Virginia | Pioneer Heating & Cooling",
-    "seoDescription": "Home heating and cooling repair, AC repair and 24/7 emergency HVAC from Master Licensed technicians in Northern Virginia. Free estimates.",
-    "heading": "Heating and Cooling Service for Your Home",
+    "seoTitle": "Residential HVAC Services in Northern Virginia | Pioneer HVAC",
+    "seoDescription": "Need residential HVAC repair or installation in Northern Virginia? Pioneer offers honest heating and AC repairs, replacement and maintenance. Call today.",
+    "heroTitle": "Your Home. Your Comfort. Our Honest Approach.",
+    "heroText": "When your heating or cooling system isn't working properly, you need a professional who understands the problem before recommending a solution. Pioneer HVAC provides residential heating and cooling services throughout Northern Virginia and nearby DMV communities.",
+    "heading": "We Treat Your Home Like It Matters. Because It Does.",
     "intro": [
-      "Your home's heating and cooling should simply work. Pioneer Heating & Cooling repairs and maintains residential HVAC systems in Ashburn and across Northern Virginia, with Master Licensed technicians available 24 hours a day, 7 days a week.",
-      "We work on all major brands and every type of unit, and every job starts with a free in-person estimate."
-    ]
+      "Your HVAC system is responsible for more than maintaining a comfortable temperature. It helps make your home a place where your family can relax and feel comfortable throughout the year. We understand how stressful it can be when the system stops working, particularly during extreme temperatures.",
+      "Our approach is simple: inspect the system, identify the issue, explain the options and recommend what makes sense. We don't start with a replacement quote. We start with a proper diagnosis."
+    ],
+    "offeringsTitle": "Residential Services",
+    "offerings": [
+      {
+        "icon": "clock",
+        "title": "Emergency HVAC Repair",
+        "text": "Heating or cooling failure? Contact us for emergency assistance, available 24/7.",
+        "service": "emergency-hvac"
+      },
+      {
+        "icon": "snow",
+        "title": "Air Conditioning Repair",
+        "text": "From warm air and weak airflow to unexpected system shutdowns, we diagnose and repair AC problems.",
+        "service": "ac-repair"
+      },
+      {
+        "icon": "flame",
+        "title": "Heating Repair",
+        "text": "We identify heating system problems and recommend practical solutions to restore dependable warmth.",
+        "service": "heating-and-cooling"
+      },
+      {
+        "icon": "wrench",
+        "title": "HVAC Installation & Replacement",
+        "text": "When replacement is justified, we'll explain the available options and help you understand the investment.",
+        "service": "heating-and-cooling"
+      },
+      {
+        "icon": "shield",
+        "title": "Preventive HVAC Maintenance",
+        "text": "Regular inspections and maintenance help identify developing problems and support system performance.",
+        "service": "heating-and-cooling"
+      }
+    ],
+    "statement": {
+      "heading": "No Unnecessary Replacements. No Confusing Recommendations.",
+      "paragraphs": [
+        "We know homeowners have heard stories about being told they need an entirely new HVAC system when the actual problem could have been repaired. Our job is to give you an honest assessment. If repair is practical, we'll recommend it. If replacement is the more sensible option, we'll explain the reasons. You deserve to make an informed decision without pressure."
+      ]
+    },
+    "cta": {
+      "title": "Need Help With Your Home's Heating or Cooling?",
+      "text": "Let's start with an honest assessment. Call (703) 420-5038."
+    }
   },
   {
     "id": "commercial-hvac",
@@ -23,29 +68,115 @@
     "image": "../assets/images/services/hvac-maintenance.png",
     "imageAlt": "Commercial HVAC service in Northern Virginia",
     "order": 2,
-    "seoTitle": "Commercial HVAC in Northern Virginia | Pioneer Heating & Cooling",
-    "seoDescription": "Commercial HVAC design build, maintenance and 24/7 emergency service for offices, retail and other buildings in Northern Virginia.",
-    "heading": "HVAC Service for Commercial Buildings",
+    "seoTitle": "Commercial HVAC Services in Northern Virginia | Pioneer HVAC",
+    "seoDescription": "Commercial HVAC installation, repair, maintenance and emergency services in Northern Virginia. Work with a local team focused on quality and reliability.",
+    "heroTitle": "Reliable Commercial HVAC. Straightforward Service. No Unnecessary Costs.",
+    "heroText": "A commercial HVAC problem affects more than indoor temperature. It can impact employees, customers, productivity and everyday business operations. Pioneer HVAC provides commercial heating and cooling services for businesses throughout Northern Virginia and nearby DMV communities. We focus on practical recommendations, quality workmanship and dependable service.",
+    "heading": "Your Business Needs an HVAC Partner, Not Another Sales Pitch.",
     "intro": [
-      "A heating or cooling failure can stop a business. We design, install, maintain and repair commercial HVAC systems for offices, retail and other commercial buildings in Ashburn and across Northern Virginia.",
-      "Our Master Licensed technicians are available 24 hours a day, 7 days a week for emergency calls, and work on all major brands and every type of unit."
-    ]
+      "Commercial HVAC systems are important operational assets. Their performance affects the comfort of your building and the people who use it. Whether you need a repair, system installation, maintenance or emergency assistance, we approach every project with a focus on understanding your requirements.",
+      "We believe commercial customers deserve the same honest recommendations and transparent communication as homeowners."
+    ],
+    "offeringsTitle": "Our Commercial HVAC Capabilities",
+    "offerings": [
+      {
+        "icon": "wrench",
+        "title": "Commercial HVAC Design & Build",
+        "text": "Planning and installation solutions for new construction, commercial build-outs and system replacement projects.",
+        "service": "design-build"
+      },
+      {
+        "icon": "clock",
+        "title": "Commercial HVAC Emergency Service",
+        "text": "24/7 emergency assistance for urgent heating and cooling failures.",
+        "service": "commercial-emergency-service"
+      },
+      {
+        "icon": "shield",
+        "title": "Commercial HVAC Maintenance",
+        "text": "Planned maintenance to identify potential issues, maintain equipment performance and reduce unexpected downtime.",
+        "service": "hvac-maintenance"
+      },
+      {
+        "icon": "check",
+        "title": "Commercial HVAC Installation & Replacement",
+        "text": "Equipment installation and replacement solutions based on building requirements and project needs.",
+        "service": "design-build"
+      }
+    ],
+    "reasons": {
+      "title": "Why Businesses Choose Pioneer",
+      "items": [
+        "Local service and direct communication",
+        "Master Licensed technicians",
+        "Experience serving the local market",
+        "Clear recommendations and pricing",
+        "Focus on quality workmanship",
+        "Emergency availability"
+      ]
+    },
+    "statement": {
+      "heading": "Our Approach to Commercial Projects",
+      "paragraphs": [
+        "We begin by understanding the building, equipment and operational requirements. We evaluate the system, discuss the work required and provide a clear proposal before proceeding. Our objective is to deliver a practical HVAC solution that supports your building and business."
+      ]
+    },
+    "cta": {
+      "title": "Keep Your Building Comfortable and Your Business Moving.",
+      "text": "Talk to Pioneer HVAC about your commercial heating and cooling requirements. Call (703) 420-5038."
+    }
   },
   {
     "id": "hvac-contracts",
-    "placeholder": true,
     "slug": "hvac-contracts",
     "title": "HVAC Contracts",
-    "summary": "Ongoing service plans that keep your equipment maintained and put you first in line when something breaks.",
+    "summary": "HVAC maintenance plans, service agreements and priority response options for homes and businesses.",
     "image": "../assets/images/services/ac-repair.png",
     "imageAlt": "HVAC service contract visit in Northern Virginia",
     "order": 3,
-    "seoTitle": "HVAC Contracts in Northern Virginia | Pioneer Heating & Cooling",
-    "seoDescription": "HVAC maintenance plans, service agreements and priority response for homes and businesses in Northern Virginia.",
-    "heading": "Service Contracts That Keep Your System Running",
+    "seoTitle": "HVAC Maintenance Plans & Service Agreements in Northern Virginia",
+    "seoDescription": "Explore HVAC maintenance plans, service agreements and priority response options with Pioneer HVAC. Proactive heating and cooling care in Northern Virginia.",
+    "heroTitle": "Don't Wait for a Breakdown to Think About Your HVAC System.",
+    "heroText": "Your heating and cooling equipment needs attention throughout the year, not just when something stops working. Pioneer HVAC offers maintenance plans and service agreement options designed to help homeowners and businesses take a more proactive approach to HVAC care.",
+    "heading": "Planned Maintenance. Clear Expectations. Dependable Support.",
     "intro": [
-      "An HVAC contract puts your equipment on a regular service schedule, so problems are caught early instead of turning into breakdowns.",
-      "Contracts are available for homes and commercial buildings in Ashburn and across Northern Virginia. Call us to talk through what your system needs."
-    ]
+      "Most major HVAC failures don't happen without warning. Changes in performance, unusual sounds, restricted airflow and other warning signs may indicate developing problems. Regular maintenance helps identify potential issues and gives you a better understanding of your system's condition.",
+      "Our maintenance and service agreement options are designed around consistent equipment care and convenient access to professional service."
+    ],
+    "offeringsTitle": "Our Contract Options",
+    "offerings": [
+      {
+        "icon": "wrench",
+        "title": "Maintenance Plans",
+        "text": "Scheduled inspections and tune-ups to help maintain equipment performance and identify developing problems.",
+        "service": "maintenance-plans"
+      },
+      {
+        "icon": "shield",
+        "title": "Service Agreements",
+        "text": "Structured service arrangements designed to provide predictable maintenance and service support.",
+        "service": "service-agreements"
+      },
+      {
+        "icon": "clock",
+        "title": "Priority Response",
+        "text": "Priority service options for eligible contract customers when urgent assistance is required.",
+        "service": "priority-response"
+      }
+    ],
+    "reasons": {
+      "title": "Why Consider an HVAC Service Agreement?",
+      "items": [
+        "Regular equipment attention",
+        "Earlier identification of potential issues",
+        "Better maintenance planning",
+        "More predictable service arrangements",
+        "Access to an established local HVAC team"
+      ]
+    },
+    "cta": {
+      "title": "A Little Planning Can Help Avoid a Lot of Stress.",
+      "text": "Talk to Pioneer HVAC about the right maintenance approach for your home or business. Call (703) 420-5038."
+    }
   }
 ]

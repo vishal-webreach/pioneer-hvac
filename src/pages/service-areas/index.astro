@@ -1,11 +1,12 @@
 ---
-import Contact from '../../components/sections/Contact.astro';
+import Checklist from '../../components/sections/Checklist.astro';
 import CtaBanner from '../../components/sections/CtaBanner.astro';
 import Faq from '../../components/sections/Faq.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import Process from '../../components/sections/Process.astro';
 import QuickQuote from '../../components/sections/QuickQuote.astro';
-import Services from '../../components/sections/Services.astro';
+import Button from '../../components/ui/Button.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -13,9 +14,19 @@ import { site } from '../../data/site';
 import { areaPath, getFaqs, getOrdered } from '../../lib/content';
 import { breadcrumbSchema, faqSchema } from '../../lib/seo';
 
-const title = `HVAC Service Areas in Northern Virginia | ${site.name}`;
+const title = 'HVAC Service Areas in Northern Virginia, Washington DC & Maryland | Pioneer HVAC';
 const description =
-  'Pioneer Heating & Cooling serves Ashburn and communities across Northern Virginia with 24/7 heating and cooling repair, maintenance and installation.';
+  'Pioneer HVAC provides heating, AC repair, installation and maintenance across Northern Virginia and nearby Washington DC and Maryland communities. Call today.';
+
+const servicesAvailable = [
+  'Residential HVAC repair',
+  'Emergency heating and cooling service',
+  'AC repair',
+  'Heating repair',
+  'HVAC installation and replacement',
+  'Commercial HVAC',
+  'Preventive maintenance',
+];
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -38,19 +49,35 @@ const cardClass = 'flex items-center gap-3 rounded-card border border-line bg-wh
 
 <Layout title={title} description={description} pageType="CollectionPage" schema={schema}>
   <PageHero
-    title="Service Areas"
-    description="Heating and cooling service for Ashburn and communities across Northern Virginia, 24 hours a day, 7 days a week."
+    title="Local HVAC Service. Built on Local Trust."
+    description="Pioneer HVAC proudly serves homeowners and businesses across Northern Virginia and nearby communities in Washington, DC and Maryland. We believe dependable HVAC service should come with honest recommendations, quality workmanship and a team that understands the importance of your home and business."
     trail={trail}
   />
-  <QuickQuote overlap={false} />
+
+  <section class="py-18 md:py-24" id="commitment">
+    <div class="wrap grid items-center gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+      <div>
+        <Eyebrow>Pioneer HVAC</Eyebrow>
+        <h2>Our Local Service Commitment</h2>
+      </div>
+      <p class="text-[18px]">
+        For 10 years, we've built our business through customer relationships and referrals. We understand that when your
+        heating or cooling system stops working, you don't want to spend hours searching for someone you can trust. You want
+        a local HVAC company that answers your call, listens to your problem and explains the available solutions. That's the
+        experience we aim to deliver.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gap before the gray section below -->
+  <div class="pb-18 md:pb-24">
+    <QuickQuote />
+  </div>
 
   <section class="bg-soft py-18 md:py-24" id="areas">
     <div class="wrap">
-      <SectionHeading
-        eyebrow="Where We Work"
-        title="Communities We Serve in Northern Virginia"
-        description={`Our Master Licensed technicians cover ${areas.length} communities. Call us if you don't see yours.`}
-      />
+      <SectionHeading eyebrow="Service Areas" title="Communities We Serve" />
+      <h3 class="mb-5">Northern Virginia</h3>
       <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {
           areas.map((area) => (
@@ -79,15 +106,24 @@ const cardClass = 'flex items-center gap-3 rounded-card border border-line bg-wh
           ))
         }
       </ul>
+
+      <div
+        class="mt-7 flex flex-wrap items-center justify-between gap-5 rounded-card border border-l-4 border-line border-l-accent bg-white p-6"
+      >
+        <div>
+          <h3 class="mb-1.5">Washington, DC and Maryland</h3>
+          <p>Contact our team to confirm availability for your specific location.</p>
+        </div>
+        <Button href={site.phone.href} variant="dark"><Icon name="phone" /> Call {site.phone.display}</Button>
+      </div>
     </div>
   </section>
 
-  <Services
-    title="Services Available in Every Area"
-    description="The same residential and commercial HVAC services wherever you are in our service area."
-  />
+  <Checklist eyebrow="Services" title="Services Available" items={servicesAvailable} white />
   <Process />
   <Faq faqs={faqs} />
-  <Contact />
-  <CtaBanner />
+  <CtaBanner
+    title="Looking for an HVAC Company Near You?"
+    description="Tell us where you're located and what your system needs. Call (703) 420-5038."
+  />
 </Layout>

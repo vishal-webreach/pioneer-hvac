@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import aboutImage from '../../assets/images/about/about.png';
-import Contact from '../../components/sections/Contact.astro';
 import CtaBanner from '../../components/sections/CtaBanner.astro';
 import Faq from '../../components/sections/Faq.astro';
 import PageHero from '../../components/sections/PageHero.astro';
@@ -80,11 +79,10 @@ const schema = [
   schema={schema}
 >
   <PageHero
-    title={`HVAC Services in ${place}`}
+    title={`Honest HVAC Service in ${place}.`}
     description={`Heating and cooling repair, maintenance and installation in ${area.data.name}, 24 hours a day, 7 days a week.`}
     trail={trail}
   />
-  <QuickQuote overlap={false} />
 
   <section class="py-18 md:py-24" id="overview">
     <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-18">
@@ -94,8 +92,8 @@ const schema = [
           <Content />
         </div>
         <div class="mt-7.5 flex flex-wrap gap-3">
-          <Button quote>Get Free Quote <Icon name="arrow" /></Button>
           <Button href={site.phone.href} variant="dark"><Icon name="phone" /> Call {site.phone.display}</Button>
+          <Button quote>Request HVAC Service in {area.data.name}</Button>
         </div>
       </div>
 
@@ -116,6 +114,11 @@ const schema = [
       </div>
     </div>
   </section>
+
+  <!-- Gap before the gray section below; without one, the white section that follows brings its own -->
+  <div class:list={[area.data.neighborhoods && 'pb-18 md:pb-24']}>
+    <QuickQuote />
+  </div>
 
   {
     area.data.neighborhoods && (
@@ -149,6 +152,5 @@ const schema = [
   <Reviews />
   <ServiceAreas />
   <Faq faqs={faqs} />
-  <Contact />
   <CtaBanner />
 </Layout>

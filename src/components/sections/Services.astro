@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import type { IconName } from '../../data/site';
 import { categoryPath, getServiceGroups, servicePath } from '../../lib/content';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
@@ -11,11 +12,68 @@ interface Props {
 }
 
 const {
-  title = 'Our Heating and Cooling Services',
-  description = 'Residential and commercial HVAC service, plus contracts that keep every system maintained.',
+  title = 'Complete Heating & Cooling Solutions. One Local Team.',
+  description = 'From a sudden breakdown to a complete system installation, Pioneer HVAC helps homeowners and businesses maintain dependable indoor comfort.',
 } = Astro.props;
 
+/** Wording of the category cards, by category id. */
+const cards: Record<string, { title?: string; summary: string; button: string }> = {
+  'residential-hvac': {
+    summary:
+      'Your home should be comfortable in every season. We provide residential heating and cooling repairs, emergency services, system installation, replacement and maintenance.',
+    button: 'Explore Residential HVAC',
+  },
+  'commercial-hvac': {
+    summary:
+      "Your building's heating and cooling systems play an important role in daily operations. We provide commercial HVAC installation, repair, maintenance and emergency support.",
+    button: 'Explore Commercial HVAC',
+  },
+  'hvac-contracts': {
+    title: 'HVAC Maintenance & Service Plans',
+    summary:
+      'Preventive maintenance helps identify developing problems, maintain system performance and reduce the risk of unexpected breakdowns.',
+    button: 'Explore HVAC Maintenance Plans',
+  },
+};
+
+/** Smaller cards below the category cards. `service` is the id of the service each one links to. */
+const highlights: { icon: IconName; title: string; text: string; service: string }[] = [
+  {
+    icon: 'snow',
+    title: 'AC Repair',
+    text: 'AC blowing warm air? Not cooling evenly? Our team diagnoses the problem and explains the repair options before work begins.',
+    service: 'ac-repair',
+  },
+  {
+    icon: 'flame',
+    title: 'Heating Repair',
+    text: 'When your heating system stops working, you need a dependable solution. We identify the issue and recommend the work your system actually needs.',
+    service: 'heating-and-cooling',
+  },
+  {
+    icon: 'wrench',
+    title: 'System Installation & Replacement',
+    text: 'When replacement makes more sense than another repair, we help you understand your options and choose a system suited to your property.',
+    service: 'heating-and-cooling',
+  },
+  {
+    icon: 'clock',
+    title: 'Emergency HVAC Service',
+    text: "Heating and cooling problems don't follow a convenient schedule. Contact our team for emergency HVAC assistance, 24 hours a day.",
+    service: 'emergency-hvac',
+  },
+];
+
 const serviceGroups = await getServiceGroups();
+
+/** Path of a service's page by its id, or the services page if it has none. */
+const highlightPath = (id: string) => {
+  for (const { category, services } of serviceGroups) {
+    const service = services.find((item) => item.id === id);
+    if (service) return servicePath(category, service) ?? '/services/';
+  }
+  return '/services/';
+};
 
 // Number tag colors, in turn: red, navy, blue
 const numberColors = ['bg-accent', 'bg-navy', 'bg-brand'];
@@ -24,7 +82,7 @@ const numberColors = ['bg-accent', 'bg-navy', 'bg-brand'];
 <section class="py-18 md:py-24" id="services">
   <div class="wrap">
     <SectionHeading
-      eyebrow="What We Do"
+      eyebrow="Services"
       title={title}
       description={description}
     >
@@ -33,58 +91,66 @@ const numberColors = ['bg-accent', 'bg-navy', 'bg-brand'];
 
     <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
       {
-        serviceGroups.map(({ category, services }, index) => (
-          <div class="group relative flex flex-col overflow-hidden rounded-card border border-line bg-white transition duration-250 hover:-translate-y-1.5 hover:shadow-card">
-            <div class="relative overflow-hidden">
-              <Image
-                src={category.data.image}
-                alt={category.data.imageAlt}
-                widths={[320, category.data.image.width]}
-                sizes="(min-width: 1081px) 395px, (min-width: 561px) 50vw, 100vw"
-                class="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <span
-                class:list={[
-                  'absolute bottom-0 left-0 px-4.5 py-2.5 font-display text-[22px] leading-none font-extrabold tracking-[0.04em] text-white',
-                  numberColors[index % numberColors.length],
-                ]}
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
+        serviceGroups.map(({ category }, index) => {
+          const card = cards[category.id];
+          return (
+            <div class="group relative flex flex-col overflow-hidden rounded-card border border-line bg-white transition duration-250 hover:-translate-y-1.5 hover:shadow-card">
+              <div class="relative overflow-hidden">
+                <Image
+                  src={category.data.image}
+                  alt={category.data.imageAlt}
+                  widths={[320, category.data.image.width]}
+                  sizes="(min-width: 1081px) 395px, (min-width: 561px) 50vw, 100vw"
+                  class="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span
+                  class:list={[
+                    'absolute bottom-0 left-0 px-4.5 py-2.5 font-display text-[22px] leading-none font-extrabold tracking-[0.04em] text-white',
+                    numberColors[index % numberColors.length],
+                  ]}
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col p-7">
+                <h3 class="font-display text-[30px] leading-none font-extrabold uppercase">
+                  {card?.title ?? category.data.title}
+                </h3>
+                <p class="mt-2.5">{card?.summary ?? category.data.summary}</p>
+                <div class="mt-auto pt-6">
+                  <Button href={categoryPath(category)} variant="outline" size="sm">
+                    {card?.button ?? `Explore ${category.data.title}`} <Icon name="arrow" class="size-4.5" />
+                  </Button>
+                </div>
+              </div>
             </div>
-            <div class="flex flex-1 flex-col p-7">
-              <h3 class="font-display text-[30px] leading-none font-extrabold uppercase">{category.data.title}</h3>
-              <p class="mt-2.5">{category.data.summary}</p>
-              <ul class="mt-5 mb-6 border-t border-line">
-                {services.map((service) =>
-                  servicePath(category, service) ? (
-                    <li>
-                      <a
-                        href={servicePath(category, service)}
-                        class="relative z-1 flex items-center justify-between gap-3 border-b border-line py-3 font-semibold text-ink transition-colors duration-200 hover:text-accent"
-                      >
-                        {service.data.title}
-                        <Icon name="arrow" class="size-4.5 text-brand" />
-                      </a>
-                    </li>
-                  ) : (
-                    <li class="flex items-center gap-3 border-b border-line py-3 font-semibold text-ink">
-                      {service.data.title}
-                    </li>
-                  )
-                )}
-              </ul>
-              <a
-                href={categoryPath(category)}
-                class="mt-auto inline-flex items-center gap-2 font-display text-[18px] font-bold tracking-[0.06em] text-accent uppercase after:absolute after:inset-0"
-              >
-                Learn more<span class="sr-only"> about {category.data.title}</span>
-                <Icon name="arrow" class="size-5 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-            </div>
-          </div>
-        ))
+          );
+        })
       }
     </div>
+
+    <ul class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {highlights.map((highlight, index) => (
+        <li class="group relative rounded-card border border-line bg-soft p-6 transition duration-250 hover:-translate-y-1 hover:border-transparent hover:bg-white hover:shadow-card">
+          <span
+            class:list={[
+              'mb-4.5 grid size-13 place-items-center rounded-card text-white transition-transform duration-250 group-hover:scale-106',
+              index % 2 === 0 ? 'bg-cool' : 'bg-heat',
+            ]}
+          >
+            <Icon name={highlight.icon} class="size-6.5" />
+          </span>
+          <h3 class="mb-2.5">
+            <a
+              href={highlightPath(highlight.service)}
+              class="transition-colors duration-200 group-hover:text-accent after:absolute after:inset-0"
+            >
+              {highlight.title}
+            </a>
+          </h3>
+          <p class="text-[16px]">{highlight.text}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

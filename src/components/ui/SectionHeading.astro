@@ -9,9 +9,11 @@ interface Props {
   dark?: boolean;
   /** Centers the heading; any slotted button is placed below it. */
   center?: boolean;
+  /** Uses the full width, for a long description. */
+  wide?: boolean;
 }
 
-const { eyebrow, title, description, dark = false, center = false } = Astro.props;
+const { eyebrow, title, description, dark = false, center = false, wide = false } = Astro.props;
 ---
 
 <div
@@ -20,7 +22,7 @@ const { eyebrow, title, description, dark = false, center = false } = Astro.prop
     center ? 'items-center text-center' : 'items-start md:flex-row md:items-end md:justify-between md:gap-10',
   ]}
 >
-  <div class="max-w-155">
+  <div class:list={[!wide && 'max-w-155']}>
     <Eyebrow tone={dark ? 'light' : 'navy'}>{eyebrow}</Eyebrow>
     <h2 class:list={[dark && 'text-white']}>{title}</h2>
     {description && <p class:list={['mt-3.5', dark && 'text-[#b9c8da]']}>{description}</p>}

@@ -2,7 +2,7 @@
 name: Fairfax
 order: 15
 county: Fairfax County
-seoTitle: HVAC Services in Fairfax, VA | Pioneer Heating & Cooling
+seoTitle: HVAC Repair & Installation in Fairfax, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Fairfax, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 neighborhoods:
   - Old Town Fairfax
@@ -20,8 +20,6 @@ zipCodes:
 
 ## Trusted HVAC Service in Fairfax, VA
 
+Finding an HVAC contractor shouldn't mean comparing confusing estimates or wondering whether you're being sold work you don't need. Pioneer HVAC provides heating and cooling repair, installation and maintenance in Fairfax. We believe in proper diagnosis, clear explanations and fair pricing before work begins.
+
 From Old Town Fairfax to Fair Oaks and Fair Lakes, Fairfax has homes, offices and shops of every age and size.
-
-Our Master Licensed technicians provide heating and cooling repair, maintenance and installation across Fairfax, 24 hours a day, 7 days a week. We work on all major brands and every type of unit.
-
-We visit your property, explain what we find and give you a free estimate with no obligation.

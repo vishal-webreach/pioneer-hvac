@@ -51,6 +51,7 @@ const { title, description, trail } = Astro.props;
       </ol>
     </nav>
     <h1 class="text-[clamp(40px,5.4vw,68px)] leading-[0.98] text-white">{title}</h1>
-    {description && <p class="mt-4.5 max-w-155 text-[19px] text-[#d5e0ec]">{description}</p>}
+    {description && <p class="mt-4.5 max-w-225 text-[19px] text-[#d5e0ec]">{description}</p>}
+    <slot />
   </div>
 </section>

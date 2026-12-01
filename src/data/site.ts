@@ -7,6 +7,8 @@ export type IconName =
   | 'mail'
   | 'pin'
   | 'user'
+  | 'tag'
+  | 'wrench'
   | 'facebook'
   | 'instagram'
   | 'x'
@@ -28,7 +30,7 @@ export const site = {
   shortName: 'Pioneer HVAC',
   title: 'HVAC Repair in Northern Virginia | Pioneer Heating & Cooling',
   description:
-    'Master Licensed HVAC technicians serving Northern Virginia. 24/7 emergency HVAC, AC repair, heating and maintenance. Call (703) 420-5038.',
+    'Pioneer HVAC is a locally owned heating and cooling company serving Northern Virginia, Washington, DC and nearby Maryland communities. The company has built its reputation over 10 years through honest recommendations, quality workmanship, fair pricing, repeat customers and referrals.',
   phone: {
     display: '(703) 420-5038',
     href: 'tel:+17034205038',

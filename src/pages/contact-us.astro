@@ -11,9 +11,9 @@ import { site, type IconName } from '../data/site';
 import { getFaqs } from '../lib/content';
 import { breadcrumbSchema, faqSchema } from '../lib/seo';
 
-const title = `Contact Us | ${site.name}`;
+const title = 'Contact Pioneer HVAC | HVAC Repair in Northern Virginia';
 const description =
-  'Contact Pioneer Heating & Cooling for heating and cooling service in Northern Virginia. Call (703) 420-5038 any time or request a free quote online.';
+  'Contact Pioneer HVAC for heating, AC repair, installation and emergency HVAC service in Northern Virginia and nearby DMV communities. Call 703-420-5038.';
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -30,7 +30,7 @@ interface ContactMethod {
 const methods: ContactMethod[] = [
   {
     icon: 'phone',
-    title: 'Call Us',
+    title: 'Call Pioneer HVAC',
     text: 'The fastest way to reach us, day or night.',
     link: { label: site.phone.display, href: site.phone.href },
   },
@@ -41,16 +41,16 @@ const methods: ContactMethod[] = [
     link: { label: site.email.display, href: site.email.href },
   },
   {
-    icon: 'clock',
-    title: 'Hours',
-    text: 'Open 24 hours a day, 7 days a week, including for emergencies.',
-    link: { label: 'Send us a message', href: '#contact' },
-  },
-  {
     icon: 'pin',
     title: 'Service Area',
-    text: 'Homes and businesses across Northern Virginia.',
+    text: 'Northern Virginia, Washington, DC and nearby Maryland communities. Contact us to confirm coverage.',
     link: { label: 'View service areas', href: '/service-areas/' },
+  },
+  {
+    icon: 'clock',
+    title: 'Availability',
+    text: '24 hours a day, 7 days a week.',
+    link: { label: 'Request service', href: '#contact' },
   },
 ];
 
@@ -73,24 +73,24 @@ const schema = [
   schema={schema}
 >
   <PageHero
-    title="Contact Us"
-    description="Call us any time, or send a request and we will get back to you to schedule your free estimate."
+    title="Need HVAC Help? Let's Start With a Conversation."
+    description="Whether your air conditioner has stopped working, your heating system needs attention or you're planning a replacement, we're here to help. Tell us what's happening. We'll help you understand the next step."
     trail={trail}
   />
 
   <section class="bg-soft py-18 md:py-24" id="ways-to-reach-us">
     <div class="wrap">
-      <SectionHeading eyebrow="Get In Touch" title="How to Reach Pioneer Heating & Cooling" />
-      <ul class="grid gap-5.5 sm:grid-cols-2 lg:grid-cols-4">
+      <SectionHeading eyebrow="Get In Touch" title="Contact Information" />
+      <ul class="grid gap-5.5 sm:grid-cols-2 xl:grid-cols-4">
         {
           methods.map((method) => (
-            <li class="flex flex-col rounded-card border border-line bg-white p-6">
+            <li class="flex flex-col rounded-card border border-line bg-white p-5">
               <Icon name={method.icon} class="mb-5 size-12 rounded-card bg-brand-soft p-3 text-brand" />
               <h3 class="mb-3">{method.title}</h3>
               <p class="mb-3.5 flex-1 text-[15px]">{method.text}</p>
               <a
                 href={method.link.href}
-                class="text-[15px] font-bold wrap-anywhere text-ink transition-colors duration-200 hover:text-accent"
+                class="text-[14.5px] font-bold wrap-anywhere text-ink transition-colors duration-200 hover:text-accent"
               >
                 {method.link.label}
               </a>
@@ -104,5 +104,5 @@ const schema = [
   <Contact />
   <ServiceAreas />
   <Faq faqs={faqs} />
-  <CtaBanner />
+  <CtaBanner title="Honest Answers Are Just One Call Away." description="Call (703) 420-5038." />
 </Layout>

@@ -1,19 +1,29 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import Contact from '../components/sections/Contact.astro';
 import CtaBanner from '../components/sections/CtaBanner.astro';
 import Faq from '../components/sections/Faq.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import QuickQuote from '../components/sections/QuickQuote.astro';
+import Statement from '../components/sections/Statement.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 import { getFaqs, getOrdered } from '../lib/content';
 import { breadcrumbSchema, faqSchema } from '../lib/seo';
 
-const title = `Photo Gallery | ${site.name}`;
+const title = `HVAC Project Gallery | ${site.name}`;
 const description =
-  'Photos of heating and cooling work by Pioneer Heating & Cooling: HVAC repair, maintenance and installation for homes and businesses in Northern Virginia.';
+  'Explore Pioneer HVAC project photos featuring heating and cooling service, equipment installations, maintenance and repair work in Northern Virginia.';
+
+// Kinds of work shown in the gallery. Labels only: the photos are not sorted by category.
+const categories = [
+  'HVAC Installation',
+  'Air Conditioning Service',
+  'Heating System Service',
+  'HVAC Repairs',
+  'Preventive Maintenance',
+  'Commercial HVAC Projects',
+];
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -49,15 +59,21 @@ const schema = [
 
 <Layout title={title} description={description} pageType="ImageGallery" schema={schema}>
   <PageHero
-    title="Photo Gallery"
-    description="A look at our heating and cooling work for homes and businesses across Northern Virginia."
+    title="The Work Speaks for Itself."
+    description="At Pioneer HVAC, we believe quality is reflected in the work we perform every day. Explore our gallery to see examples of heating and cooling service, equipment installations, maintenance and repair projects."
     trail={trail}
   />
-  <QuickQuote overlap={false} />
 
-  <section class="py-18 md:py-24" id="photos">
+  <section class="pt-18 md:pt-24" id="photos">
     <div class="wrap">
-      <SectionHeading eyebrow="Recent Work" title="Our Heating and Cooling Work" />
+      <SectionHeading eyebrow="Pioneer HVAC Works" title="Our Heating and Cooling Work" />
+      <ul class="mb-8 flex flex-wrap gap-2.5">
+        {
+          categories.map((category) => (
+            <li class="rounded-card border border-line bg-soft px-4 py-2 text-[15px] font-semibold text-ink">{category}</li>
+          ))
+        }
+      </ul>
       <ul class="grid grid-cols-2 gap-3.5 md:grid-cols-3 md:gap-5.5">
         {
           photos.map((photo, index) => (
@@ -77,7 +93,23 @@ const schema = [
     </div>
   </section>
 
+  <div class="pt-12 md:pt-16">
+    <QuickQuote />
+  </div>
+
+  <!-- The panel brings no space of its own at the bottom, and the FAQ below is gray -->
+  <div class="pb-18 md:pb-24">
+    <Statement
+      heading="Real Work. Real Service. Real Attention to Detail."
+      paragraphs={[
+        'Every HVAC project is different. From diagnosing an equipment problem to completing an installation, our focus remains the same: understand the requirement, recommend the right work and complete the job with care. Our gallery offers a closer look at the work behind our commitment to quality.',
+      ]}
+    />
+  </div>
+
   <Faq faqs={faqs} />
-  <Contact />
-  <CtaBanner />
+  <CtaBanner
+    title="Have a Similar HVAC Project?"
+    description="Let's discuss what your system needs. Call (703) 420-5038."
+  />
 </Layout>

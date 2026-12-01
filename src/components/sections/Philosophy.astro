@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import aboutImage from '../../assets/images/about/about.png';
+import Eyebrow from '../ui/Eyebrow.astro';
+---
+
+<section class="bg-soft py-18 md:py-24" id="philosophy">
+  <div class="wrap grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-18">
+    <div class="relative pb-7 pl-7 max-md:order-last">
+      <div class="absolute bottom-0 left-0 h-[70%] w-[62%] rounded-card bg-heat-cool" aria-hidden="true"></div>
+      <Image
+        src={aboutImage}
+        alt="Pioneer HVAC technician installing an air conditioning unit"
+        widths={[320, aboutImage.width]}
+        sizes="(min-width: 901px) 480px, 100vw"
+        class="relative aspect-[4/3.8] w-full rounded-card object-cover"
+      />
+    </div>
+
+    <div>
+      <Eyebrow>What We Believe</Eyebrow>
+      <h2 class="mb-4.5">Tell the Truth. Do the Work Right. Stand Behind the Recommendation.</h2>
+      <div class="grid gap-4">
+        <p>
+          We believe good HVAC service starts long before a repair is completed. It starts with listening to the customer,
+          understanding the problem and diagnosing the equipment properly. We explain what we find. We discuss the available
+          options. We provide clear pricing before work begins.
+        </p>
+        <p>
+          If repair is the right choice, that's what we'll recommend. If replacement is genuinely the better long-term
+          solution, we'll explain why. We don't believe in selling homeowners something they don't need. We believe in
+          earning their confidence through every interaction.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

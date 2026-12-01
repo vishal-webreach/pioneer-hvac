@@ -5,24 +5,34 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
 const reasons: { icon: IconName; title: string; text: string }[] = [
   {
-    icon: 'shield',
-    title: 'Master Licensed Technicians',
-    text: 'Your system is in the hands of Master Licensed technicians who focus on quality work.',
-  },
-  {
-    icon: 'clock',
-    title: 'Open 24/7',
-    text: "Heating and cooling problems don't keep office hours. We're available 24 hours a day, 7 days a week.",
+    icon: 'user',
+    title: '10 Years of Local Experience',
+    text: "We've spent a decade building our reputation through customer relationships, repeat business and referrals.",
   },
   {
     icon: 'check',
-    title: 'All Major Brands',
-    text: 'We repair and maintain every type of unit and all major brands.',
+    title: 'Honest Recommendations',
+    text: "We explain what we find and provide practical options. We won't recommend replacing equipment simply because it's a bigger sale.",
   },
   {
-    icon: 'user',
-    title: 'Free Estimates',
-    text: 'We visit your property and give you an in-person estimate with no obligation.',
+    icon: 'shield',
+    title: 'Quality Over Cheap Fixes',
+    text: 'We focus on doing the job properly, using appropriate repair solutions and taking care of your equipment.',
+  },
+  {
+    icon: 'tag',
+    title: 'Fair, Upfront Pricing',
+    text: "We explain the proposed work and pricing before proceeding. You should never have to guess what you're agreeing to.",
+  },
+  {
+    icon: 'pin',
+    title: 'Locally Owned and Operated',
+    text: "When you call Pioneer, you're dealing with a local team, not a large national call-center operation.",
+  },
+  {
+    icon: 'clock',
+    title: '24/7 Emergency Availability',
+    text: 'When your heating or cooling system fails, you can reach us any time of day or night.',
   },
 ];
 ---
@@ -33,14 +43,15 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
 
   <div class="wrap relative">
     <SectionHeading
-      eyebrow="Why Choose Us"
-      title="What You Can Expect From Pioneer"
-      description="The same standards on every job, whether it's an emergency call or a routine visit."
+      eyebrow="Why Pioneer HVAC"
+      title="A Different Kind of HVAC Experience."
+      description="There are plenty of HVAC companies to choose from. We believe what matters is how a company treats you when something goes wrong. At Pioneer, we measure a good service experience by the quality of the work, the honesty of the recommendation and the confidence you have when the job is finished."
+      wide
       dark
     />
 
     <!-- The 2px gaps show the lighter background through as thin dividing lines -->
-    <ul class="grid gap-0.5 bg-white/8 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="grid gap-0.5 bg-white/8 sm:grid-cols-2 lg:grid-cols-3">
       {
         reasons.map((reason, index) => (
           <li class="bg-navy-deep px-7 py-9 transition-colors duration-250 hover:bg-navy-light">

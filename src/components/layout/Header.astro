@@ -48,7 +48,7 @@ const navLinks: NavLink[] = [
     href: '/service-areas/',
     toggleLabel: 'Show service areas',
     columns: true,
-    children: areas.map((area) => ({ label: area.data.name, href: areaPath(area) })),
+    children: areas.map((area) => ({ label: `HVAC ${area.data.name}`, href: areaPath(area) })),
   },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Contact', href: '/contact-us/' },
@@ -207,7 +207,7 @@ const contactIconClass =
                   'md:group-hover/item:visible md:group-hover/item:translate-y-0 md:group-hover/item:opacity-100',
                   'md:group-data-open/item:visible md:group-data-open/item:translate-y-0 md:group-data-open/item:opacity-100',
                   link.columns || link.groups ? 'md:left-1/2 md:-translate-x-1/2' : 'md:left-0',
-                  link.groups && 'md:w-max',
+                  (link.columns || link.groups) && 'md:w-max',
                 ]}
               >
                 <div
@@ -282,7 +282,7 @@ const contactIconClass =
         <Icon name="phone" class="size-4.5 text-glow" />
         {site.phone.display}
       </a>
-      <Button quote size="sm" class="hover:translate-y-0">Get Free Quote</Button>
+      <Button quote size="sm" class="hover:translate-y-0">Request Appointment</Button>
     </div>
   </div>
   <span class="absolute inset-x-0 bottom-0 h-0.75 bg-heat-cool max-md:hidden" aria-hidden="true"></span>

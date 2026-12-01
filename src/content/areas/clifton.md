@@ -2,7 +2,7 @@
 name: Clifton
 order: 12
 county: Fairfax County
-seoTitle: HVAC Services in Clifton, VA | Pioneer Heating & Cooling
+seoTitle: HVAC Repair & Heating Services in Clifton, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Clifton, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 neighborhoods:
   - Historic Clifton
@@ -14,8 +14,6 @@ zipCodes:
 
 ## Trusted HVAC Service in Clifton, VA
 
+Every home has different heating and cooling needs. The right solution begins with understanding the equipment and the problem. Pioneer HVAC provides HVAC repair, installation and maintenance services in Clifton. Our locally owned business is built on honest recommendations, fair pricing and quality workmanship.
+
 Clifton combines a small historic town with homes on larger wooded lots, where a reliable heating and cooling system matters in every season.
-
-Our Master Licensed technicians provide heating and cooling repair, maintenance and installation across Clifton, 24 hours a day, 7 days a week. We work on all major brands and every type of unit.
-
-We visit your property, explain what we find and give you a free estimate with no obligation.

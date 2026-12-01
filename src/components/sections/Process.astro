@@ -1,48 +1,71 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
 
-const steps = [
+interface Props {
+  title?: string;
+  /** Steps of a page with its own process; defaults to the site-wide steps. */
+  steps?: { title: string; text?: string }[];
+}
+
+const defaultSteps: NonNullable<Props['steps']> = [
   {
-    title: 'Contact Us',
-    text: 'Complete the free quote form or call us to share your heating and cooling needs.',
+    title: "Tell Us What's Wrong",
+    text: "Call us or submit a service request. Let us know what's happening with your heating or cooling system.",
   },
   {
-    title: 'Schedule Your Estimate',
-    text: "We'll arrange a property visit at a time that works for you and give an in-person estimate.",
+    title: 'We Diagnose the Problem',
+    text: 'Our technician evaluates your equipment, identifies the issue and explains the findings in plain language.',
   },
   {
-    title: 'Get The Job Done',
-    text: 'After you approve the estimate, we schedule a date and complete the job.',
+    title: 'Understand Your Options',
+    text: "We'll discuss the recommended repair or replacement options and the associated costs before starting work.",
+  },
+  {
+    title: 'Approve the Work',
+    text: "You decide how to proceed. We don't believe in pressure-based decisions.",
+  },
+  {
+    title: 'Quality Work, Done Right',
+    text: 'Our team completes the approved work with attention to workmanship and your property.',
   },
 ];
+
+const { title = 'Straightforward Service. From the First Call to the Final Check.', steps = defaultSteps } = Astro.props;
 
 // Step circle colors, in turn: red, navy, blue
 const stepColors = ['border-accent text-accent', 'border-navy text-navy', 'border-brand text-brand'];
 ---
 
 <section class="py-18 md:py-24" id="process">
-  <div class="wrap">
-    <SectionHeading eyebrow="How It Works" title="Our Simple 3 Step Process" center />
-
-    <div class="relative grid gap-10 md:grid-cols-3">
-      <!-- Line joining the step circles -->
-      <div class="absolute inset-x-[12%] top-11 h-0.75 bg-heat-cool opacity-50 max-md:hidden" aria-hidden="true"></div>
-      {
-        steps.map((step, index) => (
-          <div class="relative text-center">
-            <div
-              class:list={[
-                'mx-auto mb-6 grid size-22 place-items-center rounded-full border-3 bg-white font-display text-[36px] font-extrabold',
-                stepColors[index % stepColors.length],
-              ]}
-            >
-              {String(index + 1).padStart(2, '0')}
-            </div>
-            <h3 class="mb-2.5">{step.title}</h3>
-            <p class="mx-auto max-w-80">{step.text}</p>
-          </div>
-        ))
-      }
+  <div class="wrap grid items-start gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-16 lg:gap-24">
+    <div class="md:sticky md:top-28">
+      <Eyebrow>Our Process</Eyebrow>
+      <h2>{title}</h2>
     </div>
+
+    <ol>
+      {steps.map((step, index) => (
+        <li class:list={['group relative flex gap-5 pb-8 last:pb-0 sm:gap-7', !step.text && 'items-center']}>
+          <!-- Line down to the next step -->
+          <span
+            class="absolute top-0 bottom-0 left-7 w-0.75 -translate-x-1/2 bg-linear-to-b from-accent via-ember to-glow opacity-35 group-last:hidden sm:left-8"
+            aria-hidden="true"
+          />
+          <span
+            class:list={[
+              'relative grid size-14 flex-none place-items-center rounded-full border-3 bg-white font-display text-[24px] font-extrabold sm:size-16 sm:text-[28px]',
+              stepColors[index % stepColors.length],
+            ]}
+            aria-hidden="true"
+          >
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div class:list={[step.text && 'pt-1.5 sm:pt-2']}>
+            <h3 class:list={[step.text && 'mb-1.5']}>{step.title}</h3>
+            {step.text && <p>{step.text}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>

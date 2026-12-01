@@ -4,13 +4,6 @@ import aboutImage from '../../assets/images/about/about.png';
 import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
-
-const highlights = [
-  'Master Licensed Technicians',
-  'We work on all major brands and every type of unit',
-  'Available 24 hours a day, 7 days a week',
-  'Free estimates with no obligation',
-];
 ---
 
 <section class="bg-soft py-18 md:py-24" id="about">
@@ -38,27 +31,27 @@ const highlights = [
 
     <div>
       <Eyebrow>Who We Are</Eyebrow>
-      <h2 class="mb-4.5">About Pioneer Heating &amp; Cooling</h2>
-      <p>
-        With over 10 years in business, Pioneer Heating &amp; Cooling is built on experience, trust, and hands-on service.
-        Our Master Licensed Technicians focus on quality work and reliable emergency HVAC to keep your home comfortable
-        year-round.
-      </p>
-      <ul class="mt-6.5 mb-8 grid gap-3">
-        {
-          highlights.map((highlight) => (
-            <li class="flex items-start gap-3 font-semibold text-ink">
-              <span class="mt-px grid size-6.5 flex-none place-items-center rounded-full bg-navy text-white">
-                <Icon name="check" class="size-3.5 stroke-3" />
-              </span>
-              {highlight}
-            </li>
-          ))
-        }
-      </ul>
+      <h2 class="mb-4.5">Good HVAC Service Starts With an Honest Answer.</h2>
+      <div class="mb-8 grid gap-4">
+        <p>
+          Choosing an HVAC company shouldn't feel like preparing for a sales pitch. You shouldn't have to wonder whether a
+          repair is genuinely necessary, whether you're being quoted for work you don't need, or whether the final bill
+          will look different from what you were originally told.
+        </p>
+        <p>
+          That's why Pioneer HVAC does things differently. For the past 10 years, we've built our locally owned business
+          one customer at a time. One home, one repair, one satisfied customer and one referral at a time.
+        </p>
+        <p>
+          We believe homeowners deserve clear answers, practical recommendations and quality work at a fair price. Our
+          technicians take the time to understand the problem, explain what they've found and help you make an informed
+          decision. We don't believe every HVAC problem calls for a new system.
+        </p>
+        <p>Sometimes a proper repair is all that's needed.</p>
+      </div>
       <div class="flex flex-wrap gap-3.5">
-        <Button quote>Get Free Quote <Icon name="arrow" /></Button>
-        <Button href="/about/" variant="outline">More About Us</Button>
+        <Button quote>Request Service <Icon name="arrow" /></Button>
+        <Button href="/about/" variant="outline">Get to Know Pioneer</Button>
       </div>
     </div>
   </div>

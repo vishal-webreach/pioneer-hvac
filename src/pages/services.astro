@@ -1,5 +1,4 @@
 ---
-import Contact from '../components/sections/Contact.astro';
 import CtaBanner from '../components/sections/CtaBanner.astro';
 import Faq from '../components/sections/Faq.astro';
 import PageHero from '../components/sections/PageHero.astro';
@@ -7,13 +6,12 @@ import Process from '../components/sections/Process.astro';
 import QuickQuote from '../components/sections/QuickQuote.astro';
 import ServiceGroups from '../components/sections/ServiceGroups.astro';
 import Layout from '../layouts/Layout.astro';
-import { site } from '../data/site';
 import { getFaqs } from '../lib/content';
 import { breadcrumbSchema, faqSchema } from '../lib/seo';
 
-const title = `Residential & Commercial HVAC Services | ${site.name}`;
+const title = 'HVAC Services in Northern Virginia, DC & Maryland | Pioneer HVAC';
 const description =
-  'Residential HVAC, commercial HVAC and HVAC contracts from Master Licensed technicians in Northern Virginia. Open 24/7 with free estimates.';
+  'Explore Pioneer HVAC heating, AC repair, installation, commercial HVAC and maintenance services. Honest recommendations and quality work. Call today.';
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -39,14 +37,16 @@ const schema = [
   schema={schema}
 >
   <PageHero
-    title="Our Heating and Cooling Services"
-    description="Residential and commercial HVAC service, plus contracts that keep every system maintained."
+    title="Heating & Cooling Services Without the Sales Pressure."
+    description="From everyday repairs to major HVAC installations, Pioneer provides practical solutions built around your equipment, your property and your needs. We believe every service recommendation should have a reason, every price should be explained and every customer should understand the work being performed."
     trail={trail}
   />
-  <QuickQuote overlap={false} />
   <ServiceGroups />
+  <QuickQuote />
   <Process />
   <Faq faqs={faqs} />
-  <Contact />
-  <CtaBanner />
+  <CtaBanner
+    title="Not Sure Which Service You Need?"
+    description="You don't need to diagnose your HVAC system before calling us. Tell us what's happening. We'll help you determine the next step. Call (703) 420-5038."
+  />
 </Layout>

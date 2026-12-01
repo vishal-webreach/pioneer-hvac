@@ -2,7 +2,6 @@
 import { site } from '../../data/site';
 import { getServiceGroups } from '../../lib/content';
 import Button from './Button.astro';
-import ConsentCheckbox from './ConsentCheckbox.astro';
 import FormField from './FormField.astro';
 import Icon from './Icon.astro';
 
@@ -59,8 +58,11 @@ const serviceTypes = Object.fromEntries(
     <FormField id={`${idPrefix}-message`} name="message" label="Additional Info" />
   </div>
   <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-    <ConsentCheckbox class="flex-1 basis-80" />
-    <Button type="submit" size="field" class="max-sm:w-full">Get Free Quote <Icon name="arrow" /></Button>
+    <Button type="submit" size="field" class="max-sm:w-full">Request Service <Icon name="arrow" /></Button>
+    <p class="flex-1 basis-80 text-[16px] leading-normal font-semibold text-ink sm:text-right">
+      Need help right now? Call us directly at{' '}
+      <a href={site.phone.href} class="whitespace-nowrap text-accent hover:underline">{site.phone.display}</a>.
+    </p>
   </div>
 </form>
 

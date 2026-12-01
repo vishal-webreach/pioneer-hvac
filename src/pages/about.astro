@@ -1,23 +1,23 @@
 ---
 import aboutImage from '../assets/images/about/about.png';
-import Contact from '../components/sections/Contact.astro';
 import CtaBanner from '../components/sections/CtaBanner.astro';
+import Difference from '../components/sections/Difference.astro';
 import Faq from '../components/sections/Faq.astro';
+import MissionValues from '../components/sections/MissionValues.astro';
 import PageHero from '../components/sections/PageHero.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
 import Process from '../components/sections/Process.astro';
 import QuickQuote from '../components/sections/QuickQuote.astro';
 import Reviews from '../components/sections/Reviews.astro';
 import ServiceAreas from '../components/sections/ServiceAreas.astro';
 import Story from '../components/sections/Story.astro';
-import WhyChooseUs from '../components/sections/WhyChooseUs.astro';
 import Layout from '../layouts/Layout.astro';
-import { site } from '../data/site';
 import { getFaqs } from '../lib/content';
 import { breadcrumbSchema, faqSchema } from '../lib/seo';
 
-const title = `About Us | ${site.name}`;
+const title = 'About Pioneer HVAC | Honest Local HVAC Company in Northern Virginia';
 const description =
-  'Learn about Pioneer Heating & Cooling: Master Licensed HVAC technicians with over 10 years in business, serving Northern Virginia 24/7.';
+  'Discover Pioneer HVAC, a locally owned heating and cooling company serving Northern Virginia, DC and Maryland for 10 years. Honest recommendations and quality work.';
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -44,17 +44,24 @@ const schema = [
   schema={schema}
 >
   <PageHero
-    title="About Pioneer Heating & Cooling"
-    description="Master Licensed HVAC experts serving Ashburn and Northern Virginia, 24 hours a day, 7 days a week."
+    title="Built on Trust. Proven Through Every Job."
+    description="For 10 years, Pioneer HVAC has been helping homeowners and businesses stay comfortable through honest recommendations, dependable service and quality heating and cooling solutions."
     trail={trail}
   />
-  <QuickQuote overlap={false} />
   <Story />
-  <WhyChooseUs />
+  <!-- The section above brings its own space; the one below is gray, so the form needs a gap before it -->
+  <div class="pb-18 md:pb-24">
+    <QuickQuote />
+  </div>
+  <Philosophy />
+  <Difference />
+  <MissionValues />
   <Process />
   <Reviews />
   <ServiceAreas />
   <Faq faqs={faqs} />
-  <Contact />
-  <CtaBanner />
+  <CtaBanner
+    title="Experience the Pioneer Difference."
+    description="A better HVAC experience starts with an honest conversation. Call (703) 420-5038 or request service today."
+  />
 </Layout>

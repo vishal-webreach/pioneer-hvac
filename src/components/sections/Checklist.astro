@@ -1,0 +1,48 @@
+---
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  items: string[];
+  /** Notice shown below the list. */
+  note?: { label?: string; text: string };
+  /** White background with no space at the bottom, for use above another white section. */
+  white?: boolean;
+}
+
+const { eyebrow = 'What We Handle', title, items, note, white = false } = Astro.props;
+---
+
+<section class:list={[white ? 'pt-18 md:pt-24' : 'bg-soft py-18 md:py-24']} id="includes">
+  <div class="wrap">
+    <SectionHeading eyebrow={eyebrow} title={title} />
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((item) => (
+          <li
+            class:list={[
+              'flex items-start gap-3 rounded-card border border-line px-4 py-3.5 text-[14.5px] leading-[1.45] font-semibold text-ink',
+              white ? 'bg-soft' : 'bg-white',
+            ]}
+          >
+            <Icon name="check" class="size-5.5 flex-none rounded-full bg-navy stroke-3 p-1 text-white" />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+    {
+      note && (
+        <div class="mt-6 flex items-start gap-4 rounded-card border border-l-4 border-line border-l-accent bg-white p-5 sm:p-6">
+          <Icon name="shield" class="size-7 flex-none text-accent" />
+          <p>
+            {note.label && <strong class="text-ink">{note.label}: </strong>}
+            {note.text}
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

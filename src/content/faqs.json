@@ -1,31 +1,59 @@
 [
   {
+    "id": "home-repair-or-replace",
+    "page": "home",
+    "question": "How do I know whether my HVAC system needs repair or replacement?",
+    "answer": "It depends on the system's age, condition, repair history, efficiency and the nature of the problem. We'll inspect the equipment and explain whether repair or replacement makes more sense. We don't believe in recommending a new system when a proper repair will do.",
+    "order": 1
+  },
+  {
+    "id": "home-emergency",
+    "page": "home",
+    "question": "Do you provide emergency HVAC service?",
+    "answer": "Yes. Pioneer HVAC offers 24/7 emergency service for heating and cooling problems. Call (703) 420-5038 for assistance.",
+    "order": 2
+  },
+  {
+    "id": "home-estimates",
+    "page": "home",
+    "question": "Do you offer free estimates?",
+    "answer": "We offer free in-person estimates. Contact us to discuss your requirements and arrange a visit.",
+    "order": 3
+  },
+  {
+    "id": "home-brands",
+    "page": "home",
+    "question": "Which HVAC brands do you service?",
+    "answer": "We work with all major HVAC brands and different types of heating and cooling equipment.",
+    "order": 4
+  },
+  {
+    "id": "home-areas",
+    "page": "home",
+    "question": "What areas do you serve?",
+    "answer": "We serve Northern Virginia and nearby communities in Washington, DC and Maryland. Contact us to confirm coverage for your location.",
+    "order": 5
+  },
+  {
+    "id": "home-local",
+    "page": "home",
+    "question": "Why should I choose Pioneer over a large HVAC chain?",
+    "answer": "Pioneer is locally owned and built on personal service, honest recommendations and repeat customer relationships. We focus on identifying the real problem, explaining your options and completing quality work without unnecessary sales pressure.",
+    "order": 6
+  },
+  {
     "id": "services-offered",
     "page": "home",
     "question": "What types of services do you offer?",
     "answer": "Pioneer Heating & Cooling offers reliable solutions like Emergency HVAC, AC Repair, and HVAC Maintenance. With over 10 years of experience, our licensed team delivers quality work you can count on.",
-    "order": 1
-  },
-  {
-    "id": "estimate-fee",
-    "page": "home",
-    "question": "Is there a fee for a consultation or estimate?",
-    "answer": "No. Pioneer Heating & Cooling offers complimentary estimates to all prospective clients.",
-    "order": 2
-  },
-  {
-    "id": "what-sets-you-apart",
-    "page": "home",
-    "question": "What sets you apart from other contractors in the area?",
-    "answer": "We distinguish ourselves through meticulous attention to detail, a dedication to quality, and a personalized approach, with clear communication on every job.",
-    "order": 3
+    "order": 7
   },
   {
     "id": "references",
     "page": "home",
     "question": "Can you provide references from past clients?",
     "answer": "Absolutely. You can read reviews from our customers on our website, and we are happy to provide references on request.",
-    "order": 4
+    "order": 8
   },
   {
     "id": "about-years-in-business",
@@ -100,37 +128,51 @@
   {
     "id": "emergency-hvac-availability",
     "page": "emergency-hvac",
-    "question": "Are you really available 24 hours a day?",
-    "answer": "Yes. We are open 24 hours a day, 7 days a week, so you can call us for emergency heating and cooling repair at any time.",
+    "question": "Does Pioneer offer 24/7 emergency HVAC service?",
+    "answer": "Yes. Our team is available 24 hours a day, seven days a week for emergency HVAC assistance.",
     "order": 1
+  },
+  {
+    "id": "emergency-hvac-systems",
+    "page": "emergency-hvac",
+    "question": "Can you repair both heating and air conditioning systems?",
+    "answer": "Yes. We provide heating and cooling repair for residential systems.",
+    "order": 2
+  },
+  {
+    "id": "emergency-hvac-replacement",
+    "page": "emergency-hvac",
+    "question": "Will you recommend replacement immediately?",
+    "answer": "No. We evaluate the equipment first and explain whether repair or replacement is the more practical option.",
+    "order": 3
   },
   {
     "id": "emergency-hvac-what-counts",
     "page": "emergency-hvac",
     "question": "What counts as an HVAC emergency?",
     "answer": "Any heating or cooling problem that cannot safely wait: no heat in cold weather, no cooling in extreme heat, a system that will not turn on, or anything that seems unsafe such as a burning smell. If you smell gas, leave the house and call your gas company first. If you are not sure, call us and we will help you decide.",
-    "order": 2
+    "order": 4
   },
   {
     "id": "emergency-hvac-areas",
     "page": "emergency-hvac",
     "question": "Which areas do you cover for emergency calls?",
     "answer": "We cover Ashburn and communities across Northern Virginia, including Leesburg, Sterling, Reston, Fairfax and Vienna.",
-    "order": 3
+    "order": 5
   },
   {
     "id": "emergency-hvac-brands",
     "page": "emergency-hvac",
     "question": "Can you repair my brand of system in an emergency?",
     "answer": "Yes. Our Master Licensed technicians work on all major brands and every type of unit.",
-    "order": 4
+    "order": 6
   },
   {
     "id": "emergency-hvac-request",
     "page": "emergency-hvac",
     "question": "How do I request emergency service?",
     "answer": "Call us at (703) 420-5038 at any time of day or night.",
-    "order": 5
+    "order": 7
   },
   {
     "id": "residential-hvac-faq-1",
@@ -161,32 +203,39 @@
     "order": 4
   },
   {
+    "id": "commercial-hvac-properties",
+    "page": "commercial-hvac",
+    "question": "What types of commercial properties do you service?",
+    "answer": "Contact us to discuss your property type and HVAC requirements. We provide services for offices, retail spaces and other commercial buildings.",
+    "order": 1
+  },
+  {
+    "id": "commercial-hvac-emergency",
+    "page": "commercial-hvac",
+    "question": "Do you offer commercial emergency HVAC service?",
+    "answer": "Yes. Emergency HVAC assistance is available 24/7.",
+    "order": 2
+  },
+  {
+    "id": "commercial-hvac-installation",
+    "page": "commercial-hvac",
+    "question": "Can you help with new commercial HVAC installations?",
+    "answer": "Yes. We provide design-build and installation services for qualifying projects.",
+    "order": 3
+  },
+  {
     "id": "commercial-hvac-faq-1",
     "page": "commercial-hvac",
     "question": "What commercial HVAC services do you offer?",
     "answer": "We offer commercial design build, emergency service and HVAC maintenance.",
-    "order": 1
-  },
-  {
-    "id": "commercial-hvac-faq-2",
-    "page": "commercial-hvac",
-    "question": "What types of buildings do you work on?",
-    "answer": "We work on offices, retail spaces and other commercial buildings in Ashburn and across Northern Virginia.",
-    "order": 2
-  },
-  {
-    "id": "commercial-hvac-faq-3",
-    "page": "commercial-hvac",
-    "question": "Do you offer emergency service for businesses?",
-    "answer": "Yes. We are available 24 hours a day, 7 days a week for commercial heating and cooling failures.",
-    "order": 3
+    "order": 4
   },
   {
     "id": "commercial-hvac-faq-4",
     "page": "commercial-hvac",
     "question": "How do I get a quote for a commercial project?",
     "answer": "Complete the free quote form or call us at (703) 420-5038. We arrange a visit to your property and give an in-person estimate at no charge.",
-    "order": 4
+    "order": 5
   },
   {
     "id": "hvac-contracts-faq-1",
@@ -217,60 +266,88 @@
     "order": 4
   },
   {
-    "id": "ac-repair-faq-1",
+    "id": "ac-repair-not-cooling",
     "page": "ac-repair",
-    "question": "Why is my AC running but not cooling the house?",
-    "answer": "Common causes include a dirty filter, low refrigerant, a frozen coil or a failing part such as a capacitor. A technician needs to inspect the system to confirm the cause, so call us and we will take a look.",
+    "question": "Why is my AC running but not cooling?",
+    "answer": "Possible causes include airflow restrictions, refrigerant-related issues, electrical faults, thermostat problems or component failures. A proper inspection is needed to identify the cause.",
     "order": 1
+  },
+  {
+    "id": "ac-repair-or-replace",
+    "page": "ac-repair",
+    "question": "Should I repair or replace my AC?",
+    "answer": "That depends on equipment condition, age, repair costs and expected reliability. We explain both options where appropriate.",
+    "order": 2
+  },
+  {
+    "id": "ac-repair-emergency",
+    "page": "ac-repair",
+    "question": "Do you provide emergency AC repair?",
+    "answer": "Yes. Emergency assistance is available 24/7.",
+    "order": 3
   },
   {
     "id": "ac-repair-faq-2",
     "page": "ac-repair",
     "question": "Do you repair all air conditioner brands?",
     "answer": "Yes. We work on all major brands and every type of unit.",
-    "order": 2
-  },
-  {
-    "id": "ac-repair-faq-3",
-    "page": "ac-repair",
-    "question": "Can you repair my AC at night or on a weekend?",
-    "answer": "Yes. We are open 24 hours a day, 7 days a week.",
-    "order": 3
+    "order": 4
   },
   {
     "id": "ac-repair-faq-4",
     "page": "ac-repair",
     "question": "Is the estimate for an AC repair free?",
     "answer": "Yes. We give a free in-person estimate with no obligation.",
-    "order": 4
+    "order": 5
+  },
+  {
+    "id": "heating-and-cooling-brands",
+    "page": "heating-and-cooling",
+    "question": "Do you service all major HVAC brands?",
+    "answer": "Yes. We work on all major brands and different types of heating and cooling systems.",
+    "order": 1
+  },
+  {
+    "id": "heating-and-cooling-both",
+    "page": "heating-and-cooling",
+    "question": "Can I contact you for both heating and AC problems?",
+    "answer": "Absolutely. Pioneer provides residential heating and cooling services.",
+    "order": 2
+  },
+  {
+    "id": "heating-and-cooling-installation",
+    "page": "heating-and-cooling",
+    "question": "Do you provide installation and replacement?",
+    "answer": "Yes. We provide system installation and replacement services.",
+    "order": 3
   },
   {
     "id": "heating-and-cooling-faq-1",
     "page": "heating-and-cooling",
     "question": "What heating and cooling services do you offer for homes?",
     "answer": "We repair and maintain home heating and cooling systems, including furnaces, heat pumps and air conditioners.",
-    "order": 1
+    "order": 4
   },
   {
     "id": "heating-and-cooling-faq-2",
     "page": "heating-and-cooling",
     "question": "How often should my heating and cooling system be serviced?",
     "answer": "Most manufacturers recommend a check once a year for heating and once a year for cooling, ideally before each season starts.",
-    "order": 2
+    "order": 5
   },
   {
     "id": "heating-and-cooling-faq-3",
     "page": "heating-and-cooling",
     "question": "Do you work on both furnaces and heat pumps?",
     "answer": "Yes. We work on all major brands and every type of unit.",
-    "order": 3
+    "order": 6
   },
   {
     "id": "heating-and-cooling-faq-4",
     "page": "heating-and-cooling",
     "question": "Which areas do you serve?",
     "answer": "We serve Ashburn and communities across Northern Virginia, including Leesburg, Sterling, Reston, Fairfax and Vienna.",
-    "order": 4
+    "order": 7
   },
   {
     "id": "design-build-faq-1",
@@ -388,7 +465,7 @@
     "id": "service-agreements-faq-1",
     "page": "service-agreements",
     "question": "What is an HVAC service agreement?",
-    "answer": "A service agreement is a fixed arrangement that covers routine service and repairs for your heating and cooling system under agreed terms.",
+    "answer": "A service agreement is a planned maintenance and service arrangement for your heating and cooling system. Depending on the agreement, services may include scheduled maintenance, inspections and defined repair support.",
     "order": 1
   },
   {
@@ -416,7 +493,7 @@
     "id": "priority-response-faq-1",
     "page": "priority-response",
     "question": "What is priority response?",
-    "answer": "Priority response means contract customers are moved to the front of the line on urgent service calls.",
+    "answer": "Priority response gives eligible contract customers prioritized attention when urgent heating and cooling problems arise. It is subject to agreement terms, availability and service conditions, and does not guarantee a specific arrival time.",
     "order": 1
   },
   {

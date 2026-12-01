@@ -1,20 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import Contact from '../../../components/sections/Contact.astro';
+import Checklist from '../../../components/sections/Checklist.astro';
 import CtaBanner from '../../../components/sections/CtaBanner.astro';
 import Faq from '../../../components/sections/Faq.astro';
+import OfferingCards from '../../../components/sections/OfferingCards.astro';
 import PageHero from '../../../components/sections/PageHero.astro';
 import Process from '../../../components/sections/Process.astro';
 import QuickQuote from '../../../components/sections/QuickQuote.astro';
 import Reviews from '../../../components/sections/Reviews.astro';
+import Statement from '../../../components/sections/Statement.astro';
 import Button from '../../../components/ui/Button.astro';
 import Eyebrow from '../../../components/ui/Eyebrow.astro';
 import Icon from '../../../components/ui/Icon.astro';
-import SectionHeading from '../../../components/ui/SectionHeading.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { site } from '../../../data/site';
-import { categoryPath, getFaqs, getServiceGroups } from '../../../lib/content';
+import { categoryPath, getFaqs, getServiceGroups, servicePath } from '../../../lib/content';
 import { breadcrumbSchema, faqSchema } from '../../../lib/seo';
 
 // One page per service that has a `pageSlug`, at /services/<category slug>/<service slug>/.
@@ -25,13 +26,19 @@ export async function getStaticPaths() {
       .filter((service) => service.data.pageSlug)
       .map((service) => ({
         params: { category: category.data.slug, service: service.data.pageSlug },
-        props: { category, service },
+        props: { category, service, services },
       }))
   );
 }
 
-const { category, service } = Astro.props;
+const { category, service, services } = Astro.props;
 const { Content } = await render(service);
+const { statement, process, cta } = service.data;
+
+const offerings = service.data.offerings?.map(({ service: id, ...offering }) => {
+  const linked = services.find((item) => item.id === id);
+  return { ...offering, href: linked && servicePath(category, linked) };
+});
 
 const heading = service.data.heading ?? service.data.title;
 const title = service.data.seoTitle ?? `${heading} | ${site.name}`;
@@ -67,18 +74,29 @@ const schema = [
   mainEntity={category.data.placeholder ? undefined : `${pageUrl}#service`}
   schema={schema}
 >
-  <PageHero title={heading} description={service.data.summary} trail={trail} />
-  <QuickQuote overlap={false} />
+  <PageHero
+    title={service.data.heroTitle ?? heading}
+    description={service.data.heroText ?? service.data.summary}
+    trail={trail}
+  >
+    {
+      service.data.heroCall && (
+        <Button href={site.phone.href} class="mt-6 max-sm:w-full">
+          <Icon name="phone" /> Call {site.phone.display}
+        </Button>
+      )
+    }
+  </PageHero>
 
   <section class="py-18 md:py-24" id="overview">
     <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-18">
       <div>
-        <Eyebrow>{category.data.title}</Eyebrow>
+        <Eyebrow>{heading}</Eyebrow>
         <div class="[&_h2]:mb-3.5 [&_p]:mb-3.5">
           <Content />
         </div>
         <div class="mt-7.5 flex flex-wrap gap-3">
-          <Button quote>Get Free Quote <Icon name="arrow" /></Button>
+          <Button quote>Request Service <Icon name="arrow" /></Button>
           <Button href={site.phone.href} variant="dark"><Icon name="phone" /> Call {site.phone.display}</Button>
         </div>
       </div>
@@ -101,27 +119,43 @@ const schema = [
     </div>
   </section>
 
+  <!-- Gap before the section below -->
+  <div class="pb-18 md:pb-24">
+    <QuickQuote />
+  </div>
+
   {
     service.data.includes && (
-      <section class="bg-soft py-18 md:py-24" id="includes">
-        <div class="wrap">
-          <SectionHeading eyebrow="What We Handle" title={service.data.includesTitle ?? `${heading} Includes`} />
-          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {service.data.includes.map((item) => (
-              <li class="flex items-start gap-3 rounded-card border border-line bg-white px-4 py-3.5 text-[14.5px] leading-[1.45] font-semibold text-ink">
-                <Icon name="check" class="size-5.5 flex-none rounded-full bg-navy stroke-3 p-1 text-white" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Checklist
+        title={service.data.includesTitle ?? `${heading} Includes`}
+        items={service.data.includes}
+        note={service.data.includesNote}
+      />
     )
   }
 
-  <Process />
+  {
+    offerings && (
+      <OfferingCards
+        eyebrow={heading}
+        title={service.data.offeringsTitle ?? `${heading} Services`}
+        offerings={offerings}
+      />
+    )
+  }
+
+  {
+    statement && (
+      <Statement
+        heading={statement.heading}
+        paragraphs={statement.paragraphs}
+        flush={!service.data.includes && !offerings}
+      />
+    )
+  }
+
+  <Process title={process?.title} steps={process?.steps} />
   <Reviews />
   <Faq faqs={faqs} />
-  <Contact />
-  <CtaBanner />
+  <CtaBanner title={cta?.title} description={cta?.text} />
 </Layout>

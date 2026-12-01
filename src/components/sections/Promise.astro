@@ -1,0 +1,58 @@
+---
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const promises = [
+  {
+    title: 'We diagnose before we recommend.',
+    text: 'We inspect your equipment, identify the issue and explain the available options.',
+  },
+  {
+    title: 'We repair when repair makes sense.',
+    text: "If your system can be restored safely and reliably, we'll recommend the repair rather than push an unnecessary replacement.",
+  },
+  {
+    title: "We recommend replacement when it's genuinely justified.",
+    text: "If the equipment has reached the end of its useful life or a replacement is the more practical long-term solution, we'll explain the reasons and available options.",
+  },
+  {
+    title: 'You make the decision.',
+    text: "You'll understand the work being recommended and its cost before we begin.",
+  },
+];
+
+// Card colors, in turn: red, navy, blue
+const cardColors = [
+  { edge: 'border-t-accent', icon: 'bg-accent' },
+  { edge: 'border-t-navy', icon: 'bg-navy' },
+  { edge: 'border-t-brand', icon: 'bg-brand' },
+];
+---
+
+<!-- No space at the bottom: the Services section below is also white and brings its own -->
+<section class="pt-18 md:pt-24" id="promise">
+  <div class="wrap">
+    <SectionHeading
+      eyebrow="What We Promise"
+      title="Repair When We Can. Replace Only When We Should."
+      description="Your HVAC system is a significant investment. Replacing it should be a decision based on its actual condition, not a sales target."
+    />
+
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        promises.map((promise, index) => {
+          const color = cardColors[index % cardColors.length];
+          return (
+            <li class:list={['rounded-card border border-t-4 border-line bg-white p-7', color.edge]}>
+              <span class:list={['mb-5 grid size-11 place-items-center rounded-full text-white', color.icon]}>
+                <Icon name="check" class="size-5.5 stroke-3" />
+              </span>
+              <h3 class="mb-2.5">{promise.title}</h3>
+              <p>{promise.text}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

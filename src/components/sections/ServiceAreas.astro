@@ -14,9 +14,11 @@ const itemClass =
 <section class="py-18 md:py-24" id="areas">
   <div class="wrap grid items-start gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
     <div>
-      <Eyebrow>Where We Work</Eyebrow>
-      <h2 class="mb-4">Service Areas</h2>
-      <p class="mb-6.5">We serve Ashburn and the surrounding Northern Virginia communities.</p>
+      <Eyebrow>Service Areas</Eyebrow>
+      <h2 class="mb-4">Local HVAC Service Across Northern Virginia and the DMV.</h2>
+      <p class="mb-6.5">
+        Pioneer HVAC proudly serves homeowners and businesses throughout Northern Virginia and nearby communities in Washington, DC and Maryland. Whether you need an urgent AC repair, a heating system inspection or a complete HVAC installation, contact our team to discuss service availability in your area.
+      </p>
       <Button href={site.phone.href}><Icon name="phone" /> Call {site.phone.display}</Button>
     </div>
 
@@ -30,12 +32,12 @@ const itemClass =
                 class:list={[itemClass, 'transition-colors duration-200 hover:border-accent hover:bg-[#fff7f5] hover:text-accent']}
               >
                 <Icon name="pin" class="size-4.5 text-brand" />
-                {area.data.name}
+                {`HVAC ${area.data.name}`}
               </a>
             ) : (
               <span class={itemClass}>
                 <Icon name="pin" class="size-4.5 text-brand" />
-                {area.data.name}
+                {`HVAC ${area.data.name}`}
               </span>
             )}
           </li>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  heading: string;
+  paragraphs: string[];
+  /** No space at the top, for use below a white section that brings its own. */
+  flush?: boolean;
+}
+
+const { heading, paragraphs, flush = false } = Astro.props;
+---
+
+<!-- No space at the bottom: the section below is white and brings its own -->
+<section class:list={[!flush && 'pt-18 md:pt-24']} id="statement">
+  <div class="wrap">
+    <div
+      class="relative grid items-center gap-6 overflow-hidden rounded-card bg-navy px-6 py-10 sm:px-11 sm:py-13 md:grid-cols-2 md:gap-14"
+    >
+      <div class="absolute inset-x-0 top-0 h-1 bg-heat-cool" aria-hidden="true"></div>
+      <h2 class="text-[clamp(30px,3.6vw,44px)] text-white">{heading}</h2>
+      <div class="grid gap-4 text-[#c4d3e4]">
+        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

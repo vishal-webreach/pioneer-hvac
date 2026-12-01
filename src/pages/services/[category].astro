@@ -1,16 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import Contact from '../../components/sections/Contact.astro';
+import Checklist from '../../components/sections/Checklist.astro';
 import CtaBanner from '../../components/sections/CtaBanner.astro';
 import Faq from '../../components/sections/Faq.astro';
+import OfferingCards from '../../components/sections/OfferingCards.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import Process from '../../components/sections/Process.astro';
 import QuickQuote from '../../components/sections/QuickQuote.astro';
 import Reviews from '../../components/sections/Reviews.astro';
+import Statement from '../../components/sections/Statement.astro';
 import Button from '../../components/ui/Button.astro';
 import Eyebrow from '../../components/ui/Eyebrow.astro';
 import Icon from '../../components/ui/Icon.astro';
-import SectionHeading from '../../components/ui/SectionHeading.astro';
 import Layout from '../../layouts/Layout.astro';
 import { site } from '../../data/site';
 import { categoryPath, getFaqs, getServiceGroups, servicePath } from '../../lib/content';
@@ -26,8 +27,11 @@ export async function getStaticPaths() {
 }
 
 const { category, services } = Astro.props;
-// Card images only show when every service in the category has one, so a row never mixes both.
-const showImages = services.every((service) => service.data.image);
+const { reasons, statement, cta } = category.data;
+const offerings = category.data.offerings.map(({ service: id, ...offering }) => {
+  const service = services.find((item) => item.id === id);
+  return { ...offering, href: service && servicePath(category, service) };
+});
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -57,17 +61,16 @@ const schema = [
   mainEntity={category.data.placeholder ? undefined : `${pageUrl}#catalog`}
   schema={schema}
 >
-  <PageHero title={category.data.title} description={category.data.summary} trail={trail} />
-  <QuickQuote overlap={false} />
+  <PageHero title={category.data.heroTitle} description={category.data.heroText} trail={trail} />
 
   <section class="py-18 md:py-24" id="overview">
     <div class="wrap grid items-center gap-10 md:grid-cols-2 md:gap-18">
       <div>
-        <Eyebrow>Our Services</Eyebrow>
+        <Eyebrow>{category.data.title}</Eyebrow>
         <h2 class="mb-3.5">{category.data.heading}</h2>
         {category.data.intro.map((paragraph) => <p class="mb-3.5">{paragraph}</p>)}
         <div class="mt-7.5 flex flex-wrap gap-3">
-          <Button quote>Get Free Quote <Icon name="arrow" /></Button>
+          <Button quote>Request Service <Icon name="arrow" /></Button>
           <Button href={site.phone.href} variant="dark"><Icon name="phone" /> Call {site.phone.display}</Button>
         </div>
       </div>
@@ -90,47 +93,19 @@ const schema = [
     </div>
   </section>
 
-  <section class="bg-soft py-18 md:py-24" id="services">
-    <div class="wrap">
-      <SectionHeading eyebrow="What We Do" title={`${category.data.title} Services`} />
-      <ul class="grid gap-5.5 md:grid-cols-3">
-        {
-          services.map((service) => (
-            <li class="group relative flex flex-col overflow-hidden rounded-card border border-line bg-white transition duration-250 hover:-translate-y-1 hover:border-transparent hover:shadow-card">
-              {showImages && service.data.image && (
-                <div class="overflow-hidden">
-                  <Image
-                    src={service.data.image}
-                    alt={service.data.imageAlt ?? service.data.title}
-                    widths={[320, service.data.image.width]}
-                    sizes="(min-width: 901px) 376px, 100vw"
-                    class="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover:scale-106"
-                  />
-                </div>
-              )}
-              <div class="flex flex-1 flex-col p-6">
-                <h3 class="mb-2.5">{service.data.title}</h3>
-                <p class="flex-1 text-[15px]">{service.data.summary}</p>
-                {servicePath(category, service) && (
-                  <a
-                    href={servicePath(category, service)}
-                    class="mt-3.5 inline-flex items-center gap-2 text-[15px] font-bold text-ink transition-colors duration-200 after:absolute after:inset-0 hover:text-accent"
-                  >
-                    Learn more<span class="sr-only"> about {service.data.title}</span>
-                    <Icon name="arrow" class="size-4.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  <!-- Gap before the gray section below -->
+  <div class="pb-18 md:pb-24">
+    <QuickQuote />
+  </div>
+
+  <OfferingCards title={category.data.offeringsTitle} offerings={offerings} />
+
+  {reasons && <Checklist eyebrow={category.data.title} title={reasons.title} items={reasons.items} white />}
+
+  {statement && <Statement heading={statement.heading} paragraphs={statement.paragraphs} />}
 
   <Process />
   <Reviews />
   <Faq faqs={faqs} />
-  <Contact />
-  <CtaBanner />
+  <CtaBanner title={cta?.title} description={cta?.text} />
 </Layout>

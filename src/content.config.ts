@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import type { IconName } from './data/site';
 
 // The main services; each one groups the entries in `services`.
 const serviceCategories = defineCollection({
@@ -16,9 +17,23 @@ const serviceCategories = defineCollection({
       order: z.number(),
       seoTitle: z.string(),
       seoDescription: z.string(),
+      /** Heading and text of the page's hero. */
+      heroTitle: z.string(),
+      heroText: z.string(),
       /** Heading and paragraphs of the overview on the category's page. */
       heading: z.string(),
       intro: z.array(z.string()),
+      /** Heading and cards of the page's service list. `service` is the id of the service each card links to. */
+      offeringsTitle: z.string(),
+      offerings: z.array(
+        z.object({ icon: z.custom<IconName>(), title: z.string(), text: z.string(), service: z.string() })
+      ),
+      /** Checklist of reasons shown below the service list. */
+      reasons: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),
+      /** Statement shown in a panel below the service list. */
+      statement: z.object({ heading: z.string(), paragraphs: z.array(z.string()) }).optional(),
+      /** Heading and text of the closing banner; default to the site-wide ones. */
+      cta: z.object({ title: z.string(), text: z.string() }).optional(),
       /** Dummy content: the page is kept out of search, the sitemap, schema and llms.txt. */
       placeholder: z.boolean().default(false),
     }),
@@ -40,13 +55,35 @@ const services = defineCollection({
        * Not named `slug`, which the loader would use as the entry id.
        */
       pageSlug: z.string().optional(),
-      /** Page heading; defaults to the title. */
+      /** Name of the page, e.g. in the breadcrumb; defaults to the title. */
       heading: z.string().optional(),
       seoTitle: z.string().optional(),
       seoDescription: z.string().optional(),
+      /** Heading and text of the page's hero; default to the page name and summary. */
+      heroTitle: z.string().optional(),
+      heroText: z.string().optional(),
+      /** Shows a call button in the hero. */
+      heroCall: z.boolean().default(false),
       /** Checklist shown on the service's page. */
       includesTitle: z.string().optional(),
       includes: z.array(z.string()).optional(),
+      /** Notice shown below the checklist. */
+      includesNote: z.object({ label: z.string().optional(), text: z.string() }).optional(),
+      /** Heading and cards of the work this service covers. `service` is the id of a service the card links to. */
+      offeringsTitle: z.string().optional(),
+      offerings: z
+        .array(
+          z.object({ icon: z.custom<IconName>(), title: z.string(), text: z.string(), service: z.string().optional() })
+        )
+        .optional(),
+      /** Statement shown in a panel below the checklist. */
+      statement: z.object({ heading: z.string(), paragraphs: z.array(z.string()) }).optional(),
+      /** The service's own process; defaults to the site-wide one. */
+      process: z
+        .object({ title: z.string(), steps: z.array(z.object({ title: z.string(), text: z.string().optional() })) })
+        .optional(),
+      /** Heading and text of the closing banner; default to the site-wide ones. */
+      cta: z.object({ title: z.string(), text: z.string() }).optional(),
     }),
 });
 

@@ -2,7 +2,7 @@
 name: Leesburg
 order: 2
 county: Loudoun County
-seoTitle: HVAC Services in Leesburg, VA | Pioneer Heating & Cooling
+seoTitle: HVAC Repair & Installation in Leesburg, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Leesburg, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 neighborhoods:
   - Historic Downtown Leesburg
@@ -20,8 +20,6 @@ zipCodes:
 
 ## Heating and Cooling Experts in Leesburg, VA
 
+Your home deserves an HVAC company that values honest recommendations as much as quality workmanship. Pioneer HVAC serves Leesburg homeowners with heating and cooling repair, installation and maintenance. If your air conditioner isn't cooling properly or your heating system needs attention, we'll help you understand the problem and available options. Our philosophy is simple: repair when possible, replace when necessary and explain everything before work begins.
+
 From older homes around the historic downtown to newer communities off Route 7, Leesburg has heating and cooling systems of every age.
-
-Pioneer Heating & Cooling repairs, maintains and installs heating and cooling systems for homes and businesses in Leesburg. Our Master Licensed technicians work on all major brands and every type of unit, and are available 24 hours a day, 7 days a week.
-
-Every job starts with a free in-person estimate, so you know what is needed before any work begins.

@@ -2,6 +2,16 @@
 import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Your Home Deserves Honest HVAC Service.',
+  description = "Don't settle for confusing recommendations or unnecessary replacements. Get clear answers, quality workmanship and a team that respects your home and your investment.",
+} = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-heat text-white">
@@ -12,12 +22,22 @@ import Icon from '../ui/Icon.astro';
   >
   </div>
   <div class="wrap relative flex flex-wrap items-center justify-between gap-6 py-13.5">
-    <div>
-      <h2 class="text-[clamp(30px,3.6vw,44px)] text-white">Need Heating or Cooling Help Right Now?</h2>
-      <p class="mt-1.5 text-white/92">We are available 24/7 for emergency HVAC service.</p>
+    <div class="md:max-w-150">
+      <h2 class="text-[clamp(30px,3.6vw,44px)] text-white">{title}</h2>
+      <p class="mt-1.5 text-white/92">{description}</p>
     </div>
-    <Button href={site.phone.href} variant="white" class="max-sm:w-full">
-      <Icon name="phone" /> Call {site.phone.display}
-    </Button>
+    <div class="max-sm:w-full">
+      <a href={site.phone.href} class="mb-3.5 block text-[18px] font-bold text-white hover:underline">
+        Call Pioneer HVAC: <span class="whitespace-nowrap">{site.phone.display}</span>
+      </a>
+      <div class="flex flex-wrap gap-3.5">
+        <Button quote variant="white" class="max-sm:w-full">
+          Request Service
+        </Button>
+        <Button href={site.phone.href} variant="ghost" class="max-sm:w-full">
+          <Icon name="phone" /> Call Now
+        </Button>
+      </div>
+    </div>
   </div>
 </section>

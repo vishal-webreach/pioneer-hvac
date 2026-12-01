@@ -2,7 +2,7 @@
 name: Vienna
 order: 22
 county: Fairfax County
-seoTitle: HVAC Services in Vienna, VA | Pioneer Heating & Cooling
+seoTitle: HVAC Repair & Installation in Vienna, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Vienna, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 neighborhoods:
   - Downtown Vienna
@@ -18,8 +18,6 @@ zipCodes:
 
 ## Local Heating and Cooling Service in Vienna, VA
 
+Your home's heating and cooling system is an important investment. When it needs repair or replacement, the right advice matters. Pioneer HVAC provides AC repair, heating repair, system installation and maintenance in Vienna. We focus on honest recommendations, clear communication and quality workmanship.
+
 Vienna's older homes are steadily being joined by new builds, so we see everything from decades-old furnaces to brand-new systems.
-
-Whatever system you have, Pioneer Heating & Cooling can repair, maintain or replace it. We serve Vienna homes and businesses 24 hours a day, 7 days a week, and work on all major brands and every type of unit.
-
-Call us or request a quote, and we will arrange a visit at a time that works for you. The estimate is free.

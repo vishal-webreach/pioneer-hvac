@@ -1,0 +1,62 @@
+---
+import type { IconName } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** Cards without an `href` are not clickable. */
+  offerings: { icon: IconName; title: string; text: string; href?: string }[];
+}
+
+const { eyebrow = 'What We Do', title, offerings } = Astro.props;
+
+// Heating and emergency icons are red; the rest are blue
+const heatIcons: IconName[] = ['flame', 'clock'];
+
+// Five cards make a row of three and a row of two.
+const count = offerings.length;
+const gridClass =
+  count === 5 ? 'sm:grid-cols-2 lg:grid-cols-6' : count % 2 === 0 ? 'sm:grid-cols-2' : 'md:grid-cols-3';
+const spanClass = (index: number) =>
+  count === 5 && (index < 3 ? 'lg:col-span-2' : index === 4 ? 'sm:col-span-2 lg:col-span-3' : 'lg:col-span-3');
+---
+
+<section class="bg-soft py-18 md:py-24" id="services">
+  <div class="wrap">
+    <SectionHeading eyebrow={eyebrow} title={title} />
+    <ul class:list={['grid gap-5.5', gridClass]}>
+      {
+        offerings.map((offering, index) => (
+          <li
+            class:list={[
+              'group relative flex flex-col rounded-card border border-line bg-white p-6 transition duration-250 hover:-translate-y-1 hover:border-transparent hover:shadow-card sm:p-7',
+              spanClass(index),
+            ]}
+          >
+            <span
+              class:list={[
+                'mb-4.5 grid size-13 place-items-center rounded-card text-white transition-transform duration-250 group-hover:scale-106',
+                heatIcons.includes(offering.icon) ? 'bg-heat' : 'bg-cool',
+              ]}
+            >
+              <Icon name={offering.icon} class="size-6.5" />
+            </span>
+            <h3 class="mb-2.5">{offering.title}</h3>
+            <p class="flex-1 text-[16px]">{offering.text}</p>
+            {offering.href && (
+              <a
+                href={offering.href}
+                class="mt-3.5 inline-flex items-center gap-2 text-[15px] font-bold text-ink transition-colors duration-200 after:absolute after:inset-0 hover:text-accent"
+              >
+                Learn more<span class="sr-only"> about {offering.title}</span>
+                <Icon name="arrow" class="size-4.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

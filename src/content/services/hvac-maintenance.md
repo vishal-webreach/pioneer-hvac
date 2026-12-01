@@ -7,20 +7,29 @@ imageAlt: HVAC maintenance in Northern Virginia
 order: 3
 pageSlug: maintenance
 heading: Commercial HVAC Maintenance
-seoTitle: Commercial HVAC Maintenance Services | Pioneer Heating & Cooling
-seoDescription: Routine commercial HVAC maintenance for offices, retail and other buildings in Northern Virginia. Prevent breakdowns. Free estimates.
-includesTitle: What a Maintenance Visit Covers
-includes:
-  - Filter checks and replacement
-  - Coil inspection and cleaning
-  - Electrical connections and controls
-  - Belts, motors and moving parts
-  - Thermostat and control checks
-  - System performance check
+seoTitle: Commercial HVAC Maintenance in Northern Virginia | Pioneer HVAC
+seoDescription: Commercial HVAC maintenance in Northern Virginia. Pioneer HVAC helps identify developing issues, maintain equipment performance and reduce unexpected breakdowns.
+heroTitle: Protect Your HVAC Investment Before Problems Become Downtime.
+heroText: Your commercial HVAC system works hard throughout the year. Regular maintenance helps keep equipment operating properly and identifies potential issues before they develop into larger problems. Pioneer HVAC provides commercial HVAC maintenance services for businesses throughout Northern Virginia.
+offeringsTitle: Why Commercial HVAC Maintenance Matters
+offerings:
+  - icon: check
+    title: Identify Problems Early
+    text: Routine inspections can help identify developing equipment issues.
+  - icon: wrench
+    title: Support System Performance
+    text: Maintenance helps keep components clean and operating as intended.
+  - icon: clock
+    title: Reduce Unexpected Breakdowns
+    text: Addressing smaller issues early can reduce the likelihood of certain unexpected failures.
+  - icon: shield
+    title: Protect Equipment Investment
+    text: Appropriate maintenance supports equipment longevity and helps you manage long-term operating costs.
+cta:
+  title: Give Your Commercial HVAC System the Attention It Needs.
+  text: Call (703) 420-5038.
 ---
 
-## Routine Maintenance for Commercial HVAC Systems
+## Our Maintenance Approach
 
-Regular maintenance keeps a commercial HVAC system running efficiently, helps prevent breakdowns and extends the life of the equipment. Pioneer Heating & Cooling maintains HVAC systems for offices, retail spaces and other commercial buildings in Ashburn and across Northern Virginia.
-
-Our Master Licensed technicians work on all major brands and every type of unit. If a visit turns up a problem, we explain it and give you an estimate before any repair.
+We evaluate your equipment, identify maintenance requirements and discuss any issues that need attention. If we find something that requires repair, we'll explain the problem and the proposed work before proceeding.

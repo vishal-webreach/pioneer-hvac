@@ -5,7 +5,7 @@ import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 
-const trustPoints = ['Master Licensed Technicians', 'All Major Brands', 'Free Estimates'];
+const trustPoints = ['No unnecessary upsells', 'No pressure', 'No surprises'];
 
 // Full-width background photos. With more than one, they fade into each other and dots appear.
 // Photos here fill the whole screen, so they need to be at least 1600px wide.
@@ -55,29 +55,35 @@ const floatIconClass = 'grid size-10.5 flex-none place-items-center rounded-card
   <div class="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy-deep/70 to-transparent" aria-hidden="true">
   </div>
 
-  <div class="wrap relative pt-14 pb-30 md:pt-24 md:pb-40 lg:min-h-160">
-    <div class="max-w-175">
+  <!-- Heading size and padding follow the screen height, so the text below the hero shows without scrolling -->
+  <div class="wrap relative py-10 [--hero-pad:clamp(22px,32vh_-_186px,104px)] md:py-(--hero-pad)">
+    <!-- On wide screens the right side is left free for the highlight cards -->
+    <div class="lg:mr-72">
       <span
-        class="mb-5.5 inline-flex items-center gap-2.5 rounded-card border border-white/20 bg-white/10 py-2 pr-3.5 pl-2 text-[14.5px] font-semibold text-white backdrop-blur-sm"
+        class="mb-4.5 inline-flex items-center gap-2.5 rounded-card border border-white/20 bg-white/10 px-3.5 py-1.5 leading-snug text-[14.5px] font-semibold text-white backdrop-blur-sm"
       >
-        <b class="rounded bg-accent px-2.25 py-1 font-display text-[15px] leading-none tracking-[0.06em] text-white">24/7</b>
-        Emergency HVAC in Northern Virginia
+        Your Local HVAC Company | Northern Virginia, DC &amp; Maryland
       </span>
-      <h1 class="text-[clamp(40px,5.6vw,76px)] leading-[0.96] text-white">
-        Master Licensed HVAC Experts for Reliable, <span class="text-[#ff6a3d]">Year-Round</span>
-        <span class="text-glow">Comfort</span>
+      <h1 class="text-[clamp(38px,min(4.4vw,6.8vh),60px)] leading-[0.96] text-white">
+        HVAC Service Built on <span class="text-[#ff6a3d]">Honesty.</span>{' '}
+        <span class="text-glow md:block">Not Sales Pressure.</span>
       </h1>
-      <p class="mt-5.5 max-w-135 text-[19px] text-[#d5e0ec]">
-        Heating and cooling services you can rely on in Ashburn and across Northern Virginia. Available 24 hours a day, 7
-        days a week.
+      <p class="mt-4 text-[17px] leading-[1.45] text-[#d5e0ec] md:text-[18px]">
+        When your heating or cooling system stops working, you need more than someone who can fix it. You need someone
+        you can trust to tell you what actually needs fixing.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3.5">
-        <Button quote class="max-sm:w-full">Get Free Quote <Icon name="arrow" /></Button>
+      <p class="mt-2.5 text-[17px] leading-[1.45] text-[#d5e0ec] md:text-[18px]">
+        At Pioneer HVAC, we believe in honest recommendations, quality workmanship and fair, upfront pricing. If your
+        system can be repaired, we'll repair it. If replacement is the better option, we'll explain why before any work
+        begins.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3.5">
         <Button href={site.phone.href} variant="ghost" class="max-sm:w-full">
           <Icon name="phone" /> Call {site.phone.display}
         </Button>
+        <Button quote class="max-sm:w-full">Request Service <Icon name="arrow" /></Button>
       </div>
-      <ul class="mt-7.5 flex flex-wrap gap-x-6.5 gap-y-3 text-[15.5px] font-semibold text-white">
+      <ul class="mt-5 flex flex-wrap gap-x-6.5 gap-y-2 text-[15.5px] leading-snug font-semibold text-white">
         {
           trustPoints.map((point) => (
             <li class="flex items-center gap-2">
@@ -90,7 +96,7 @@ const floatIconClass = 'grid size-10.5 flex-none place-items-center rounded-card
     </div>
 
     <!-- Highlight cards: under the text on smaller screens, stacked on the right on wide screens -->
-    <div class="mt-9 flex flex-wrap gap-3.5 lg:absolute lg:right-7 lg:bottom-40 lg:mt-0 lg:flex-col">
+    <div class="mt-6 flex flex-wrap gap-3.5 lg:absolute lg:right-7 lg:bottom-(--hero-pad) lg:mt-0 lg:flex-col">
       <div class={floatClass}>
         <span class:list={[floatIconClass, 'bg-cool']}><Icon name="shield" /></span>
         <span><strong class={floatTitleClass}>Master Licensed</strong>HVAC technicians</span>
@@ -103,7 +109,7 @@ const floatIconClass = 'grid size-10.5 flex-none place-items-center rounded-card
 
     {
       slides.length > 1 && (
-        <div class="absolute right-5 bottom-24 flex gap-2 sm:right-7 md:bottom-28">
+        <div class="absolute right-5 bottom-5 flex gap-2 sm:right-7">
           {slides.map((_, index) => (
             <button
               type="button"

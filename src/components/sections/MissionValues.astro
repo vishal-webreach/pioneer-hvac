@@ -1,0 +1,57 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const statements = [
+  {
+    title: 'Our Mission',
+    text: 'To provide dependable heating and cooling services through honest recommendations, quality workmanship and fair pricing, while building lasting relationships with the homeowners and businesses we serve.',
+    class: 'bg-heat',
+  },
+  {
+    title: 'Our Vision',
+    text: 'To be the most trusted local HVAC partner for homeowners and businesses throughout the DMV, recognized for doing the right thing, delivering quality work and putting customers before sales.',
+    class: 'bg-cool',
+  },
+];
+
+const values = [
+  { title: 'Integrity', text: 'Always recommend what the equipment actually needs.' },
+  { title: 'Quality', text: 'Never compromise on workmanship.' },
+  { title: 'Transparency', text: 'Explain problems, options and costs clearly.' },
+  { title: 'Respect', text: 'Treat every customer and property with care.' },
+  { title: 'Accountability', text: 'Take responsibility for the work we perform.' },
+  { title: 'Relationships', text: 'Build trust that lasts beyond a single service call.' },
+];
+---
+
+<section class="bg-soft py-18 md:py-24" id="mission">
+  <div class="wrap">
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        statements.map((statement) => (
+          <div class:list={['rounded-card p-7 text-white sm:p-10', statement.class]}>
+            <h2 class="mb-3.5 text-[clamp(30px,3.4vw,40px)] text-white">{statement.title}</h2>
+            <p class="text-[18px] text-white/92">{statement.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-14 mb-7 md:mt-18">Our Values</h2>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        values.map((value) => (
+          <li class="flex gap-4 rounded-card border border-line bg-white p-6">
+            <span class="mt-0.5 grid size-7 flex-none place-items-center rounded-full bg-navy text-white">
+              <Icon name="check" class="size-3.5 stroke-3" />
+            </span>
+            <div>
+              <h3 class="mb-1">{value.title}</h3>
+              <p>{value.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

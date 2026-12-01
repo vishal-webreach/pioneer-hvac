@@ -4,21 +4,28 @@ summary: Complete HVAC design and installation for new construction, build-outs 
 category: commercial-hvac
 order: 1
 pageSlug: design-build
-heading: Commercial HVAC Design Build
-seoTitle: Commercial HVAC Design Build Services | Pioneer Heating & Cooling
-seoDescription: Commercial HVAC design and installation for new construction, build-outs and system replacements in Northern Virginia. Free estimates.
-includesTitle: Design Build Projects We Handle
+heading: Commercial HVAC Design & Build
+seoTitle: Commercial HVAC Design & Build in Northern Virginia | Pioneer HVAC
+seoDescription: Commercial HVAC design-build and installation for new construction, build-outs and system replacement projects in Northern Virginia.
+heroTitle: Commercial HVAC Projects Start With the Right Plan.
+heroText: A commercial HVAC installation is a significant investment. The right design and installation decisions help support building comfort, system performance and long-term operational requirements. Pioneer HVAC provides commercial HVAC design-build and installation services for new construction, commercial build-outs and system replacement projects.
+includesTitle: Our Design-Build Services
 includes:
-  - New construction
-  - Tenant build-outs and fit-outs
-  - System replacements and upgrades
-  - Ductwork design and layout
-  - Equipment selection and sizing
-  - Installation, startup and testing
+  - Commercial HVAC planning
+  - New construction HVAC installation
+  - Commercial build-out HVAC systems
+  - Existing equipment replacement
+  - Installation coordination
+  - System startup and operational checks
+statement:
+  heading: A Practical Approach to Commercial HVAC
+  paragraphs:
+    - We believe a successful project depends on clear communication and realistic recommendations. Our team works to understand your requirements and explain the scope of work, equipment considerations and associated costs before the project begins.
+cta:
+  title: Planning a Commercial HVAC Project?
+  text: Discuss your requirements with Pioneer HVAC. Call (703) 420-5038.
 ---
 
-## HVAC Design and Installation From One Team
+## From Planning to Installation
 
-A design build project puts the design and the installation of your HVAC system with one team. Pioneer Heating & Cooling plans and installs commercial HVAC systems for new construction, build-outs and system replacements in Ashburn and across Northern Virginia.
-
-Our Master Licensed technicians work with all major brands and every type of unit. We start with a visit to your property and a free in-person estimate.
+Every commercial building has different requirements. Equipment selection and installation should reflect the property's layout, intended use and heating and cooling demands. Our approach begins with understanding your project. We discuss the building requirements, assess the proposed work and develop an appropriate HVAC solution.

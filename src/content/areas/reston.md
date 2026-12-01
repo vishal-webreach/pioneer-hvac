@@ -2,7 +2,7 @@
 name: Reston
 order: 8
 county: Fairfax County
-seoTitle: HVAC Services in Reston, VA | Pioneer Heating & Cooling
+seoTitle: HVAC Repair & Installation in Reston, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Reston, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 neighborhoods:
   - Reston Town Center
@@ -19,8 +19,6 @@ zipCodes:
 
 ## Heating and Cooling Experts in Reston, VA
 
+Choosing an HVAC company should be about trust, not pressure. Pioneer HVAC provides residential heating and cooling repair, installation and maintenance services in Reston. We evaluate your system, explain what needs attention and help you choose the right solution without unnecessary upselling.
+
 Reston's mix of condos, townhomes, single-family homes and offices means no two heating and cooling systems are quite the same.
-
-Pioneer Heating & Cooling repairs, maintains and installs heating and cooling systems for homes and businesses in Reston. Our Master Licensed technicians work on all major brands and every type of unit, and are available 24 hours a day, 7 days a week.
-
-Every job starts with a free in-person estimate, so you know what is needed before any work begins.

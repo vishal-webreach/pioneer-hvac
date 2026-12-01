@@ -1,40 +1,45 @@
 ---
 import About from '../components/sections/About.astro';
-import Contact from '../components/sections/Contact.astro';
 import CtaBanner from '../components/sections/CtaBanner.astro';
 import Faq from '../components/sections/Faq.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import Hero from '../components/sections/Hero.astro';
+import Intro from '../components/sections/Intro.astro';
 import Process from '../components/sections/Process.astro';
+import PromiseSection from '../components/sections/Promise.astro';
 import QuickQuote from '../components/sections/QuickQuote.astro';
 import Reviews from '../components/sections/Reviews.astro';
-import SeasonSplit from '../components/sections/SeasonSplit.astro';
 import ServiceAreas from '../components/sections/ServiceAreas.astro';
 import Services from '../components/sections/Services.astro';
-import Stats from '../components/sections/Stats.astro';
 import WhyChooseUs from '../components/sections/WhyChooseUs.astro';
 import Layout from '../layouts/Layout.astro';
 import { getFaqs } from '../lib/content';
 import { faqSchema } from '../lib/seo';
+
+const title = 'HVAC Repair & Installation in Northern Virginia | Pioneer HVAC';
+const description =
+  'Need HVAC repair in Northern Virginia? Pioneer HVAC delivers honest AC and heating repairs, installations and maintenance. Quality work, fair pricing and no pressure. Call today.';
 
 const faqs = await getFaqs('home');
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [faqSchema(faqs, pageUrl)];
 ---
 
-<Layout schema={schema}>
+<Layout title={title} description={description} schema={schema}>
   <Hero />
-  <QuickQuote />
-  <Stats />
-  <SeasonSplit />
-  <Services />
+  <Intro />
+  <!-- Gap after the intro and before the gray section below -->
+  <div class="pt-6 pb-12 md:pb-16">
+    <QuickQuote />
+  </div>
   <About />
+  <PromiseSection />
+  <Services />
   <WhyChooseUs />
   <Process />
   <Gallery />
   <Reviews />
   <ServiceAreas />
   <Faq faqs={faqs} />
-  <Contact />
   <CtaBanner />
 </Layout>

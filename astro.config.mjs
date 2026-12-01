@@ -12,10 +12,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     react(),
-    sitemap({
-      // Pages marked `placeholder` in service-categories.json are noindex, so keep them out.
-      filter: (page) => !page.includes('/services/hvac-contracts/'),
-    }),
+    sitemap(),
   ],
   fonts: [
     // Body text

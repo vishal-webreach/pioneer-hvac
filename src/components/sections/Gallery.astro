@@ -4,35 +4,25 @@ import { getOrdered } from '../../lib/content';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
-const photos = await getOrdered('gallery');
-
-// The first photo is a large feature tile; the sixth is wide on desktop.
-const tileClass = (index: number): string | undefined => {
-  if (index === 0) return 'col-span-2 row-span-2';
-  if (index === 5) return 'md:col-span-2';
-  return undefined;
-};
+// Only the first few photos; the gallery page has them all. One large tile and four small ones fill the grid.
+const photos = (await getOrdered('gallery')).slice(0, 5);
 ---
 
 <section class="bg-soft py-18 md:py-24" id="gallery">
   <div class="wrap">
-    <SectionHeading eyebrow="Recent Work" title="Photo Gallery" description="Some of our recent heating and cooling work.">
+    <SectionHeading eyebrow="Pioneer HVAC Works" title="Photo Gallery" description="Some of our recent heating and cooling work.">
       <Button href="/gallery/" variant="dark">View Gallery</Button>
     </SectionHeading>
 
     <div class="grid auto-rows-40 grid-cols-2 gap-3 md:auto-rows-55 md:grid-cols-4 md:gap-4">
       {
         photos.map((photo, index) => (
-          <div class:list={['group overflow-hidden rounded-card', tileClass(index)]}>
+          <div class:list={['group overflow-hidden rounded-card', index === 0 && 'col-span-2 row-span-2']}>
             <Image
               src={photo.data.image}
               alt={photo.data.alt}
               widths={[320, photo.data.image.width]}
-              sizes={
-                index === 0 || index === 5
-                  ? '(min-width: 901px) 600px, 100vw'
-                  : '(min-width: 901px) 290px, 50vw'
-              }
+              sizes={index === 0 ? '(min-width: 901px) 600px, 100vw' : '(min-width: 901px) 290px, 50vw'}
               class="size-full object-cover transition-transform duration-500 group-hover:scale-106"
             />
           </div>

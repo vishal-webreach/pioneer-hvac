@@ -1,0 +1,55 @@
+---
+import type { IconName } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const points: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'pin',
+    title: 'Locally Owned. Personally Invested.',
+    text: "We're not a large national chain operating through a remote call center. We're a locally owned business that values the communities and customers we serve.",
+  },
+  {
+    icon: 'clock',
+    title: 'A Decade of Experience',
+    text: 'Ten years in a competitive local market has taught us that reputation matters. Quality work and honest customer relationships are the foundation of sustainable business.',
+  },
+  {
+    icon: 'user',
+    title: 'No Pressure, Just Clear Answers',
+    text: "We don't want customers making decisions because they feel pressured. We want them to understand their options and feel comfortable with the decision they make.",
+  },
+  {
+    icon: 'shield',
+    title: 'Quality Is Not Optional',
+    text: "We don't compete to be the cheapest. We compete by delivering the level of service and workmanship customers should expect from a professional HVAC company.",
+  },
+];
+---
+
+<section class="py-18 md:py-24" id="difference">
+  <div class="wrap">
+    <SectionHeading eyebrow="Pioneer HVAC" title="What Makes Us Different" />
+
+    <ul class="grid gap-5 sm:grid-cols-2">
+      {
+        points.map((point, index) => (
+          <li class="flex gap-5 rounded-card border border-line bg-white p-6 transition duration-250 hover:-translate-y-1 hover:border-transparent hover:shadow-card max-sm:flex-col sm:p-7">
+            <span
+              class:list={[
+                'grid size-13 flex-none place-items-center rounded-card text-white',
+                index % 2 === 0 ? 'bg-cool' : 'bg-heat',
+              ]}
+            >
+              <Icon name={point.icon} class="size-6.5" />
+            </span>
+            <div>
+              <h3 class="mb-2">{point.title}</h3>
+              <p>{point.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
