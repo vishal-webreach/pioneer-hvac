@@ -32,13 +32,14 @@ function initQuoteForm(): void {
     form.addEventListener('reset', () => setTimeout(syncServiceTypes), { signal });
     syncServiceTypes();
 
-    const dateTime = form.querySelector<HTMLInputElement>('input[name="datetime"]');
-    if (dateTime) {
-      const now = new Date();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      dateTime.min = `${now.getFullYear()}-${month}-${day}T00:00`;
-    }
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map((part) => String(part).padStart(2, '0'))
+      .join('-');
+    form.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach((input) => (input.min = today));
+    form
+      .querySelectorAll<HTMLInputElement>('input[type="datetime-local"]')
+      .forEach((input) => (input.min = `${today}T00:00`));
   });
 }
 

@@ -1,127 +1,154 @@
 ---
 import { Picture } from 'astro:assets';
-import heroImage from '../../assets/images/hero/hero.png';
+import commercialImage from '../../assets/images/hero/hero.png';
+import residentialImage from '../../assets/images/hero/hero-2.jpg';
+import emergencyImage from '../../assets/images/hero/hero-3.jpg';
 import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 
-const trustPoints = ['No unnecessary upsells', 'No pressure', 'No surprises'];
+interface Slide {
+  /** Service the banner is about; names its dot for screen readers. */
+  service: string;
+  /** Heading in two parts; the second is shown in red-orange. */
+  heading: [string, string];
+  text: string;
+  /** Full-width background photo; 1920px wide or more looks sharp on large screens. */
+  image: ImageMetadata;
+  alt: string;
+}
 
-// Full-width background photos. With more than one, they fade into each other and dots appear.
-// Photos here fill the whole screen, so they need to be at least 1600px wide.
-const slides = [{ image: heroImage, alt: 'Pioneer Heating & Cooling technician servicing an HVAC system' }];
+// One banner per main service, with the wording from the client's content.
+// Each banner has a photo matching its service.
+const slides: Slide[] = [
+  {
+    service: 'Residential HVAC',
+    heading: ['Your Home. Your Comfort.', 'Our Honest Approach.'],
+    text: "When your heating or cooling system isn't working properly, you need a professional who understands the problem before recommending a solution. Pioneer HVAC provides residential heating and cooling services throughout Northern Virginia and nearby DMV communities.",
+    image: residentialImage,
+    alt: 'Outdoor heat pump unit beside a brick home',
+  },
+  {
+    service: 'Commercial HVAC',
+    heading: ['Reliable Commercial HVAC.', 'No Unnecessary Costs.'],
+    text: "Your building's heating and cooling systems play an important role in daily operations. We provide commercial HVAC installation, repair, maintenance and emergency support.",
+    image: commercialImage,
+    alt: 'Commercial rooftop HVAC units',
+  },
+  {
+    service: '24/7 Emergency HVAC',
+    heading: ['No Heat? No AC?', 'Get the Help You Need Now.'],
+    text: 'HVAC problems rarely happen at a convenient time. When your system stops working, you need a professional who can respond and help you understand the problem. Pioneer HVAC provides 24/7 emergency heating and cooling assistance throughout its service area.',
+    image: emergencyImage,
+    alt: 'Outdoor air conditioning unit on fire beside a brick house',
+  },
+];
 
 const photoWidths = (width: number) => [...[768, 1080, 1440].filter((w) => w < width), width];
-
-const floatClass =
-  'flex items-center gap-3 rounded-card bg-white px-4 py-3 text-[13.5px] leading-[1.3] text-ink shadow-card sm:px-4.5 sm:py-3.5 sm:text-[14px]';
-const floatTitleClass = 'block font-display text-[20px] font-extrabold tracking-[0.02em] uppercase sm:text-[22px]';
-const floatIconClass = 'grid size-10.5 flex-none place-items-center rounded-card text-white sm:size-11';
 ---
 
+<!-- Text on the left over dark navy, the banner photo on the right with a slanted edge -->
 <section
   data-hero-slider
-  aria-roledescription={slides.length > 1 ? 'carousel' : undefined}
-  aria-label={slides.length > 1 ? 'Our work' : undefined}
-  class="relative overflow-hidden bg-navy-deep"
+  aria-roledescription="carousel"
+  aria-label="Our services"
+  class="relative grid overflow-hidden bg-navy-deep [--hero-pad:clamp(40px,32vh_-_150px,130px)] lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]"
 >
-  {
-    slides.map((slide, index) => (
-      <div
-        data-hero-slide
-        data-active={index === 0 || undefined}
-        class="group/slide absolute inset-0 opacity-0 transition-opacity duration-1000 data-active:opacity-100"
-      >
-        <Picture
-          src={slide.image}
-          alt={slide.alt}
-          formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-          widths={photoWidths(slide.image.width)}
-          sizes="100vw"
-          priority={index === 0}
-          class="size-full scale-108 object-cover object-[70%_center] transition-transform duration-[5.5s] ease-out group-data-active/slide:scale-100 motion-reduce:scale-100"
-        />
-      </div>
-    ))
-  }
-
-  <!-- Dark navy shade, strongest behind the text on the left, so the heading stays readable on any photo -->
+  <!-- Text lines up with the page content on the left -->
   <div
-    class="absolute inset-0 bg-linear-to-r from-navy-deep/95 via-navy-deep/75 to-navy-deep/30 max-md:bg-none max-md:bg-navy-deep/80"
-    aria-hidden="true"
+    class="px-5 pt-14 pb-4 md:py-(--hero-pad) lg:pr-10 lg:pl-[max(20px,calc((100vw_-_1240px)/2_+_20px))]"
   >
-  </div>
-  <div class="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy-deep/70 to-transparent" aria-hidden="true">
-  </div>
+    <!-- The page heading stays the same while the banners change -->
+    <h1
+      class="mb-4 inline-flex items-center gap-2.5 rounded-card border border-white/20 bg-white/10 px-3.5 py-1.5 font-sans text-[14.5px] leading-snug font-semibold tracking-normal text-white normal-case"
+    >
+      DMV's Most Trusted HVAC Company
+    </h1>
 
-  <!-- Heading size and padding follow the screen height, so the text below the hero shows without scrolling -->
-  <div class="wrap relative py-10 [--hero-pad:clamp(22px,32vh_-_186px,104px)] md:py-(--hero-pad)">
-    <!-- On wide screens the right side is left free for the highlight cards -->
-    <div class="lg:mr-72">
-      <span
-        class="mb-4.5 inline-flex items-center gap-2.5 rounded-card border border-white/20 bg-white/10 px-3.5 py-1.5 leading-snug text-[14.5px] font-semibold text-white backdrop-blur-sm"
-      >
-        Your Local HVAC Company | Northern Virginia, DC &amp; Maryland
-      </span>
-      <h1 class="text-[clamp(38px,min(4.4vw,6.8vh),60px)] leading-[0.96] text-white">
-        HVAC Service Built on <span class="text-[#ff6a3d]">Honesty.</span>{' '}
-        <span class="text-glow md:block">Not Sales Pressure.</span>
-      </h1>
-      <p class="mt-4 text-[17px] leading-[1.45] text-[#d5e0ec] md:text-[18px]">
-        When your heating or cooling system stops working, you need more than someone who can fix it. You need someone
-        you can trust to tell you what actually needs fixing.
-      </p>
-      <p class="mt-2.5 text-[17px] leading-[1.45] text-[#d5e0ec] md:text-[18px]">
-        At Pioneer HVAC, we believe in honest recommendations, quality workmanship and fair, upfront pricing. If your
-        system can be repaired, we'll repair it. If replacement is the better option, we'll explain why before any work
-        begins.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3.5">
-        <Button href={site.phone.href} variant="ghost" class="max-sm:w-full">
-          <Icon name="phone" /> Call {site.phone.display}
-        </Button>
-        <Button quote class="max-sm:w-full">Request Service <Icon name="arrow" /></Button>
-      </div>
-      <ul class="mt-5 flex flex-wrap gap-x-6.5 gap-y-2 text-[15.5px] leading-snug font-semibold text-white">
-        {
-          trustPoints.map((point) => (
-            <li class="flex items-center gap-2">
-              <Icon name="check" class="size-4.5 text-glow" />
-              {point}
-            </li>
-          ))
-        }
-      </ul>
+    <!-- All banners share one grid cell, so the hero keeps the height of the tallest -->
+    <div class="grid">
+      {
+        slides.map((slide, index) => (
+          <div
+            data-hero-panel
+            data-active={index === 0 || undefined}
+            inert={index !== 0}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${slides.length}: ${slide.service}`}
+            class="col-start-1 row-start-1 translate-y-3 opacity-0 transition-[opacity,translate] duration-700 data-active:translate-y-0 data-active:opacity-100 motion-reduce:translate-y-0"
+          >
+            <h2 class="text-[clamp(38px,min(4.4vw,6.8vh),60px)] leading-[0.96] text-white">
+              {slide.heading[0]}{' '}
+              <span class="text-[#ff6a3d] md:block">
+                {slide.heading[1]}
+              </span>
+            </h2>
+            <p class="mt-4 text-[17px] leading-[1.45] text-[#d5e0ec] md:text-[18px]">{slide.text}</p>
+          </div>
+        ))
+      }
     </div>
 
-    <!-- Highlight cards: under the text on smaller screens, stacked on the right on wide screens -->
-    <div class="mt-6 flex flex-wrap gap-3.5 lg:absolute lg:right-7 lg:bottom-(--hero-pad) lg:mt-0 lg:flex-col">
-      <div class={floatClass}>
-        <span class:list={[floatIconClass, 'bg-cool']}><Icon name="shield" /></span>
-        <span><strong class={floatTitleClass}>Master Licensed</strong>HVAC technicians</span>
-      </div>
-      <div class={floatClass}>
-        <span class:list={[floatIconClass, 'bg-heat']}><Icon name="clock" /></span>
-        <span><strong class={floatTitleClass}>Open 24/7</strong>Emergency service</span>
-      </div>
+    <!-- The buttons stay the same on every banner -->
+    <div class="mt-6 flex flex-wrap gap-3.5">
+      <!-- Phones and tablets show "Get Free Quote"; the sticky bar below offers the appointment form -->
+      <Button quote class="max-sm:w-full">
+        <span class="md:hidden">Get Free Quote</span><span class="max-md:hidden">Request Service</span>
+        <Icon name="arrow" />
+      </Button>
+      <Button href={site.phone.href} variant="ghost" class="max-sm:w-full">
+        <Icon name="phone" /> Call {site.phone.display}
+      </Button>
     </div>
 
+    <!-- Banner dots -->
+    <div class="mt-6 flex gap-2">
+      {
+        slides.map((slide, index) => (
+          <button
+            type="button"
+            data-hero-dot
+            aria-label={`Show ${slide.service}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+            class="h-3 w-3 cursor-pointer rounded-full border-2 border-white transition-[width,background-color] duration-300 aria-[current=true]:w-8 aria-[current=true]:bg-white"
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Banner photo, slanted on its left edge (on phones, along its top) -->
+  <div
+    class="relative min-h-85 [clip-path:polygon(0_7%,100%_0,100%_100%,0_100%)] sm:min-h-105 lg:min-h-0 lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]"
+  >
     {
-      slides.length > 1 && (
-        <div class="absolute right-5 bottom-5 flex gap-2 sm:right-7">
-          {slides.map((_, index) => (
-            <button
-              type="button"
-              data-hero-dot
-              aria-label={`Show photo ${index + 1} of ${slides.length}`}
-              aria-current={index === 0 ? 'true' : 'false'}
-              class="h-3 w-3 cursor-pointer rounded-full border-2 border-white transition-[width,background-color] duration-300 aria-[current=true]:w-8 aria-[current=true]:bg-white"
-            />
-          ))}
+      slides.map((slide, index) => (
+        <div
+          data-hero-slide
+          data-active={index === 0 || undefined}
+          class="group/slide absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-1000 data-active:opacity-100"
+        >
+          <Picture
+            src={slide.image}
+            alt={slide.alt}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={photoWidths(slide.image.width)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            priority={index === 0}
+            class="size-full scale-108 object-cover transition-transform duration-[7s] ease-out group-data-active/slide:scale-100 motion-reduce:scale-100"
+          />
         </div>
-      )
+      ))
     }
+    <div class="absolute inset-0 bg-linear-to-b from-transparent from-55% to-navy-deep/55" aria-hidden="true"></div>
+    <!-- Heat-to-cool stripe along the slanted edge -->
+    <div
+      class="absolute inset-y-0 left-0 hidden w-[18%] bg-[linear-gradient(180deg,var(--color-accent),var(--color-ember)_45%,var(--color-glow)_55%,var(--color-cobalt))] [clip-path:polygon(100%_0,100%_0,7%_100%,0_100%)] lg:block"
+      aria-hidden="true"
+    >
+    </div>
   </div>
 </section>
 

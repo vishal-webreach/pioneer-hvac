@@ -57,7 +57,7 @@ const navLinks: NavLink[] = [
 // Contact details in the white top row of the header
 const infoItems: { icon: IconName; label: string; value: string; href?: string; iconClass: string; class?: string }[] = [
   { icon: 'phone', label: '24/7 Emergency', value: site.phone.display, href: site.phone.href, iconClass: 'bg-heat' },
-  { icon: 'clock', label: 'Open Hours', value: 'Mon – Sun · 24 Hours', iconClass: 'bg-cool' },
+  { icon: 'clock', label: 'On Site Service Available', value: 'Mon – Sun · 24 Hours', iconClass: 'bg-cool' },
   {
     icon: 'mail',
     label: 'Email Us',
@@ -277,12 +277,9 @@ const contactIconClass =
       </div>
     </nav>
 
-    <div class="flex items-center gap-5 max-md:hidden">
-      <a href={site.phone.href} class="flex items-center gap-2 font-bold whitespace-nowrap text-white max-lg:hidden">
-        <Icon name="phone" class="size-4.5 text-glow" />
-        {site.phone.display}
-      </a>
-      <Button quote size="sm" class="hover:translate-y-0">Request Appointment</Button>
+    <div class="flex items-center gap-3 max-md:hidden">
+      <Button quote variant="blue" size="sm" class="hover:translate-y-0 max-lg:hidden">Get Free Quote</Button>
+      <Button appointment size="sm" class="hover:translate-y-0">Request Appointment</Button>
     </div>
   </div>
   <span class="absolute inset-x-0 bottom-0 h-0.75 bg-heat-cool max-md:hidden" aria-hidden="true"></span>

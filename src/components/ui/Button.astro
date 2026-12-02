@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'primary' | 'ghost' | 'dark' | 'white' | 'outline';
+type Variant = 'primary' | 'blue' | 'ghost' | 'dark' | 'white' | 'outline';
 type Size = 'md' | 'sm' | 'field' | 'bar';
 
 interface Props {
@@ -13,14 +13,26 @@ interface Props {
   external?: boolean;
   /** Opens the quote dialog. */
   quote?: boolean;
+  /** Opens the appointment dialog. */
+  appointment?: boolean;
   type?: HTMLAttributes<'button'>['type'];
   class?: string;
 }
 
-const { variant = 'primary', size = 'md', href, external = false, quote = false, type = 'button', class: className } = Astro.props;
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  external = false,
+  quote = false,
+  appointment = false,
+  type = 'button',
+  class: className,
+} = Astro.props;
 
 const variants: Record<Variant, string> = {
   primary: 'border-transparent bg-accent text-white shadow-cta hover:bg-accent-dark',
+  blue: 'border-transparent bg-brand text-white hover:bg-[#1877b5]',
   // White outline for dark backgrounds
   ghost: 'border-white/50 text-white hover:border-white hover:bg-white hover:text-navy',
   dark: 'border-transparent bg-navy text-white hover:bg-navy-deep',
@@ -55,7 +67,12 @@ const classes = [
       <slot />
     </a>
   ) : (
-    <button type={type} data-quote-open={quote} class:list={classes}>
+    <button
+      type={type}
+      data-quote-open={quote || undefined}
+      data-appointment-open={appointment || undefined}
+      class:list={classes}
+    >
       <slot />
     </button>
   )

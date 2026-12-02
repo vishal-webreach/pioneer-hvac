@@ -1,30 +1,55 @@
 ---
 import Icon from '../ui/Icon.astro';
 import QuoteForm from '../ui/QuoteForm.astro';
+
+// Two pop-up forms: the free quote form (most buttons) and the appointment form
+// (the Request Appointment button), which asks for an appointment date and time.
+const dialogs = [
+  {
+    kind: 'quote',
+    idPrefix: 'm',
+    title: 'Get Free Quote',
+    text: "Tell Us What's Going On. We'll Help You Figure It Out.",
+    closeLabel: 'Close quote form',
+  },
+  {
+    kind: 'appointment',
+    idPrefix: 'a',
+    title: 'Request Appointment',
+    text: "Pick a time that works for you and we'll confirm your appointment.",
+    closeLabel: 'Close appointment form',
+  },
+] as const;
 ---
 
-<dialog
-  data-quote-modal
-  aria-labelledby="quote-modal-title"
-  class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-180 overflow-y-auto rounded-card border-t-4 border-t-accent bg-white text-body shadow-card backdrop:bg-navy-deep/70"
->
-  <div class="relative px-4.5 py-5.5 sm:px-7 sm:py-6.5">
-    <button
-      type="button"
-      data-quote-close
-      aria-label="Close quote form"
-      class="absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full bg-soft text-ink"
+{
+  dialogs.map((dialog) => (
+    <dialog
+      data-modal={dialog.kind}
+      aria-labelledby={`${dialog.kind}-modal-title`}
+      class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-180 overflow-y-auto rounded-card border-t-4 border-t-accent bg-white text-body shadow-card backdrop:bg-navy-deep/70"
     >
-      <Icon name="close" />
-    </button>
-    <QuoteForm idPrefix="m" columns="sm:grid-cols-2">
-      <div class="mb-4 pr-12">
-        <h2 id="quote-modal-title" class="text-[30px]">Quick Service Request</h2>
-        <p class="text-[15px]">Tell Us What's Going On. We'll Help You Figure It Out.</p>
+      <div class="relative px-4.5 py-5.5 sm:px-7 sm:py-6.5">
+        <button
+          type="button"
+          data-modal-close
+          aria-label={dialog.closeLabel}
+          class="absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full bg-soft text-ink"
+        >
+          <Icon name="close" />
+        </button>
+        <QuoteForm idPrefix={dialog.idPrefix} kind={dialog.kind} columns="sm:grid-cols-2">
+          <div class="mb-4 pr-12">
+            <h2 id={`${dialog.kind}-modal-title`} class="text-[30px]">
+              {dialog.title}
+            </h2>
+            <p class="text-[15px]">{dialog.text}</p>
+          </div>
+        </QuoteForm>
       </div>
-    </QuoteForm>
-  </div>
-</dialog>
+    </dialog>
+  ))
+}
 
 <script>
   import '../../scripts/quote-modal.ts';
