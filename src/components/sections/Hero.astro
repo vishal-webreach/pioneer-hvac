@@ -40,7 +40,7 @@ const slides: Slide[] = [
     heading: ['No Heat? No AC?', 'Get the Help You Need Now.'],
     text: 'HVAC problems rarely happen at a convenient time. When your system stops working, you need a professional who can respond and help you understand the problem. Pioneer HVAC provides 24/7 emergency heating and cooling assistance throughout its service area.',
     image: emergencyImage,
-    alt: 'Outdoor air conditioning unit on fire beside a brick house',
+    alt: 'HVAC technician checking refrigerant pressure on an outdoor AC unit',
   },
 ];
 
@@ -56,7 +56,7 @@ const photoWidths = (width: number) => [...[768, 1080, 1440].filter((w) => w < w
 >
   <!-- Text lines up with the page content on the left -->
   <div
-    class="px-5 pt-14 pb-4 md:py-(--hero-pad) lg:pr-10 lg:pl-[max(20px,calc((100vw_-_1240px)/2_+_20px))]"
+    class="relative z-1 px-5 pt-14 pb-12 md:py-(--hero-pad) lg:pr-10 lg:pl-[max(20px,calc((100vw_-_1240px)/2_+_20px))]"
   >
     <!-- The page heading stays the same while the banners change -->
     <h1
@@ -118,10 +118,9 @@ const photoWidths = (width: number) => [...[768, 1080, 1440].filter((w) => w < w
     </div>
   </div>
 
-  <!-- Banner photo, slanted on its left edge (on phones, along its top) -->
-  <div
-    class="relative min-h-85 [clip-path:polygon(0_7%,100%_0,100%_100%,0_100%)] sm:min-h-105 lg:min-h-0 lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]"
-  >
+  <!-- Banner photo: behind the text under a navy shade on phones and tablets,
+       beside it with a slanted left edge on wide screens -->
+  <div class="absolute inset-0 lg:relative lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
     {
       slides.map((slide, index) => (
         <div
@@ -142,7 +141,8 @@ const photoWidths = (width: number) => [...[768, 1080, 1440].filter((w) => w < w
         </div>
       ))
     }
-    <div class="absolute inset-0 bg-linear-to-b from-transparent from-55% to-navy-deep/55" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-navy-deep/80 lg:hidden" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-linear-to-b from-transparent from-55% to-navy-deep/55 max-lg:hidden" aria-hidden="true"></div>
     <!-- Heat-to-cool stripe along the slanted edge -->
     <div
       class="absolute inset-y-0 left-0 hidden w-[18%] bg-[linear-gradient(180deg,var(--color-accent),var(--color-ember)_45%,var(--color-glow)_55%,var(--color-cobalt))] [clip-path:polygon(100%_0,100%_0,7%_100%,0_100%)] lg:block"
