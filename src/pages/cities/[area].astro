@@ -19,7 +19,7 @@ import { site } from '../../data/site';
 import { areaPath, areaSlug, getFaqs, getOrdered } from '../../lib/content';
 import { breadcrumbSchema, faqSchema } from '../../lib/seo';
 
-// One page per area that has page content, at /service-areas/<area id>-va/.
+// One page per area that has page content, at /cities/<area id>-hvac-repair/.
 export async function getStaticPaths() {
   const areas = await getOrdered('areas');
   return areas.filter((area) => areaPath(area)).map((area) => ({ params: { area: areaSlug(area) }, props: { area } }));
@@ -35,7 +35,7 @@ const imageAlt = `Pioneer Heating & Cooling technician working in ${place}`;
 
 const trail = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas', href: '/service-areas/' },
+  { name: 'Service Areas', href: '/cities/' },
   { name: area.data.name, href: Astro.url.pathname },
 ];
 

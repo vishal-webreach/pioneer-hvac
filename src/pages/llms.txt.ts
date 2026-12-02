@@ -23,7 +23,7 @@ export const GET: APIRoute = async ({ site: siteUrl }) => {
     '## Pages',
     '',
     `- [Home](${home}): Services, service areas, FAQs and free quote request`,
-    `- [Service areas](${new URL('/service-areas/', siteUrl).href}): Every community we serve in Northern Virginia`,
+    `- [Service areas](${new URL('/cities/', siteUrl).href}): Every community we serve in Northern Virginia`,
     ...areas.flatMap((area) => {
       const path = areaPath(area);
       return path ? [`- [HVAC in ${area.data.name}, VA](${new URL(path, siteUrl).href}): ${area.data.seoDescription}`] : [];

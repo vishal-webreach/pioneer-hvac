@@ -45,10 +45,10 @@ const navLinks: NavLink[] = [
   },
   {
     label: 'Service Areas',
-    href: '/service-areas/',
+    href: '/cities/',
     toggleLabel: 'Show service areas',
     columns: true,
-    children: areas.map((area) => ({ label: `HVAC ${area.data.name}`, href: areaPath(area) })),
+    children: areas.map((area) => ({ label: `${area.data.name} HVAC`, href: areaPath(area) })),
   },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Contact', href: '/contact-us/' },

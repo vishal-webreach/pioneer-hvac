@@ -19,7 +19,6 @@ offerings:
   - icon: snow
     title: Air Conditioning Repair
     text: We identify cooling problems and work to restore comfortable indoor temperatures.
-    service: ac-repair
   - icon: wrench
     title: System Installation
     text: When new equipment is necessary, we help you understand your installation options.
