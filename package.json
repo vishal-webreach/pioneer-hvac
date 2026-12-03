@@ -11,8 +11,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro",
-    "deploy-prep": "node scripts/deploy-prep.mjs"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",
