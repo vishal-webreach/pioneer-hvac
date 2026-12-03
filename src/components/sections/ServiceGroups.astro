@@ -8,8 +8,8 @@ import Icon from '../ui/Icon.astro';
 interface GroupContent {
   heading: string;
   text: string;
-  /** Name of each service, with the id of the service page it links to. */
-  services: { name: string; id: string }[];
+  /** Name of each service, with the id of the service page it links to. Without an id it has no page and isn't a link. */
+  services: { name: string; id?: string }[];
 }
 
 /** Wording of each category's section, by category id. */
@@ -21,9 +21,9 @@ const content: Record<string, GroupContent> = {
       { name: 'Emergency HVAC Repair', id: 'emergency-hvac' },
       { name: 'AC Repair', id: 'ac-repair' },
       { name: 'Heating Repair', id: 'heating-and-cooling' },
-      { name: 'Heating & Cooling System Installation', id: 'heating-and-cooling' },
-      { name: 'HVAC Replacement', id: 'heating-and-cooling' },
-      { name: 'Preventive Maintenance', id: 'heating-and-cooling' },
+      { name: 'Heating & Cooling System Installation' },
+      { name: 'HVAC Replacement' },
+      { name: 'Preventive Maintenance' },
     ],
   },
   'commercial-hvac': {
@@ -31,7 +31,7 @@ const content: Record<string, GroupContent> = {
     text: 'A comfortable commercial environment matters to employees, customers and daily operations. Pioneer provides commercial heating and cooling services designed to help businesses maintain reliable indoor comfort.',
     services: [
       { name: 'Commercial HVAC Design & Build', id: 'design-build' },
-      { name: 'Commercial HVAC Installation', id: 'design-build' },
+      { name: 'Commercial HVAC Installation' },
       { name: 'Emergency HVAC Service', id: 'commercial-emergency-service' },
       { name: 'Commercial HVAC Maintenance', id: 'hvac-maintenance' },
     ],
@@ -51,8 +51,8 @@ const groups = (await getServiceGroups()).flatMap(({ category, services }) => {
   const group = content[category.id];
   if (!group) return [];
   const links = group.services.map(({ name, id }) => {
-    const service = services.find((item) => item.id === id);
-    return { name, href: (service && servicePath(category, service)) ?? categoryPath(category) };
+    const service = id ? services.find((item) => item.id === id) : undefined;
+    return { name, href: service && servicePath(category, service) };
   });
   return [{ category, heading: group.heading, text: group.text, links }];
 });
@@ -84,13 +84,20 @@ const groups = (await getServiceGroups()).flatMap(({ category, services }) => {
           <ul class="mb-7.5 grid gap-x-6 border-t border-line sm:grid-cols-2">
             {links.map((link) => (
               <li class="border-b border-line">
-                <a
-                  href={link.href}
-                  class="flex h-full items-center gap-3 py-3 leading-snug font-semibold text-ink transition-colors duration-200 hover:text-accent"
-                >
-                  <Icon name="check" class="size-4.5 flex-none text-brand" />
-                  {link.name}
-                </a>
+                {link.href ? (
+                  <a
+                    href={link.href}
+                    class="flex h-full items-center gap-3 py-3 leading-snug font-semibold text-ink transition-colors duration-200 hover:text-accent"
+                  >
+                    <Icon name="check" class="size-4.5 flex-none text-brand" />
+                    {link.name}
+                  </a>
+                ) : (
+                  <span class="flex h-full items-center gap-3 py-3 leading-snug font-semibold text-ink">
+                    <Icon name="check" class="size-4.5 flex-none text-brand" />
+                    {link.name}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

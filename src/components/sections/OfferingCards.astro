@@ -31,14 +31,17 @@ const spanClass = (index: number) =>
         offerings.map((offering, index) => (
           <li
             class:list={[
-              'group relative flex flex-col rounded-card border border-line bg-white p-6 transition duration-250 hover:-translate-y-1 hover:border-transparent hover:shadow-card sm:p-7',
+              'group relative flex flex-col rounded-card border border-line bg-white p-6 sm:p-7',
+              // Only cards that link to a page react to the pointer
+              offering.href && 'transition duration-250 hover:-translate-y-1 hover:border-transparent hover:shadow-card',
               spanClass(index),
             ]}
           >
             <span
               class:list={[
-                'mb-4.5 grid size-13 place-items-center rounded-card text-white transition-transform duration-250 group-hover:scale-106',
+                'mb-4.5 grid size-13 place-items-center rounded-card text-white',
                 heatIcons.includes(offering.icon) ? 'bg-heat' : 'bg-cool',
+                offering.href && 'transition-transform duration-250 group-hover:scale-106',
               ]}
             >
               <Icon name={offering.icon} class="size-6.5" />

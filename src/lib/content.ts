@@ -12,9 +12,9 @@ export async function getFaqs(page: string) {
   return faqs.filter((faq) => faq.data.page === page);
 }
 
-/** URL segment of an area's page: the area id plus the main search term, e.g. "ashburn-hvac-repair". */
+/** URL segment of an area's page: the area id plus the main search term, e.g. "ashburn-hvac-service". */
 export function areaSlug(area: CollectionEntry<'areas'>) {
-  return `${area.id}-hvac-repair`;
+  return `${area.id}-hvac-service`;
 }
 
 /** Path of an area's own page, or undefined while it has none. */

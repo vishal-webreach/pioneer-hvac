@@ -19,7 +19,7 @@ import { site } from '../../data/site';
 import { areaPath, areaSlug, getFaqs, getOrdered } from '../../lib/content';
 import { breadcrumbSchema, faqSchema } from '../../lib/seo';
 
-// One page per area that has page content, at /cities/<area id>-hvac-repair/.
+// One page per area that has page content, at /cities/<area id>-hvac-service/.
 export async function getStaticPaths() {
   const areas = await getOrdered('areas');
   return areas.filter((area) => areaPath(area)).map((area) => ({ params: { area: areaSlug(area) }, props: { area } }));

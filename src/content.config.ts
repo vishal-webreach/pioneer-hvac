@@ -23,10 +23,11 @@ const serviceCategories = defineCollection({
       /** Heading and paragraphs of the overview on the category's page. */
       heading: z.string(),
       intro: z.array(z.string()),
-      /** Heading and cards of the page's service list. `service` is the id of the service each card links to. */
+      /** Heading and cards of the page's service list. `service` is the id of the service page a card links to;
+       * cards without one have no page of their own and aren't links. */
       offeringsTitle: z.string(),
       offerings: z.array(
-        z.object({ icon: z.custom<IconName>(), title: z.string(), text: z.string(), service: z.string() })
+        z.object({ icon: z.custom<IconName>(), title: z.string(), text: z.string(), service: z.string().optional() })
       ),
       /** Checklist of reasons shown below the service list. */
       reasons: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),

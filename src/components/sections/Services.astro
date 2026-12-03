@@ -36,8 +36,9 @@ const cards: Record<string, { title?: string; summary: string; button: string }>
   },
 };
 
-/** Smaller cards below the category cards. `service` is the id of the service each one links to. */
-const highlights: { icon: IconName; title: string; text: string; service: string }[] = [
+/** Smaller cards below the category cards. `service` is the id of the service page a card links to;
+ * cards without one have no page of their own and aren't links. */
+const highlights: { icon: IconName; title: string; text: string; service?: string }[] = [
   {
     icon: 'snow',
     title: 'AC Repair',
@@ -54,7 +55,6 @@ const highlights: { icon: IconName; title: string; text: string; service: string
     icon: 'wrench',
     title: 'System Installation & Replacement',
     text: 'When replacement makes more sense than another repair, we help you understand your options and choose a system suited to your property.',
-    service: 'heating-and-cooling',
   },
   {
     icon: 'clock',
@@ -66,13 +66,14 @@ const highlights: { icon: IconName; title: string; text: string; service: string
 
 const serviceGroups = await getServiceGroups();
 
-/** Path of a service's page by its id, or the services page if it has none. */
-const highlightPath = (id: string) => {
+/** Path of a service's page by its id, or undefined when the card has no page. */
+const highlightPath = (id?: string) => {
+  if (!id) return undefined;
   for (const { category, services } of serviceGroups) {
     const service = services.find((item) => item.id === id);
-    if (service) return servicePath(category, service) ?? '/services/';
+    if (service) return servicePath(category, service);
   }
-  return '/services/';
+  return undefined;
 };
 
 // Number tag colors, in turn: red, navy, blue
@@ -130,27 +131,42 @@ const numberColors = ['bg-accent', 'bg-navy', 'bg-brand'];
     </div>
 
     <ul class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {highlights.map((highlight, index) => (
-        <li class="group relative rounded-card border border-line bg-soft p-6 transition duration-250 hover:-translate-y-1 hover:border-transparent hover:bg-white hover:shadow-card">
-          <span
+      {highlights.map((highlight, index) => {
+        const href = highlightPath(highlight.service);
+        return (
+          <li
             class:list={[
-              'mb-4.5 grid size-13 place-items-center rounded-card text-white transition-transform duration-250 group-hover:scale-106',
-              index % 2 === 0 ? 'bg-cool' : 'bg-heat',
+              'group relative rounded-card border border-line bg-soft p-6',
+              // Only cards that link to a page react to the pointer
+              href &&
+                'transition duration-250 hover:-translate-y-1 hover:border-transparent hover:bg-white hover:shadow-card',
             ]}
           >
-            <Icon name={highlight.icon} class="size-6.5" />
-          </span>
-          <h3 class="mb-2.5">
-            <a
-              href={highlightPath(highlight.service)}
-              class="transition-colors duration-200 group-hover:text-accent after:absolute after:inset-0"
+            <span
+              class:list={[
+                'mb-4.5 grid size-13 place-items-center rounded-card text-white',
+                href && 'transition-transform duration-250 group-hover:scale-106',
+                index % 2 === 0 ? 'bg-cool' : 'bg-heat',
+              ]}
             >
-              {highlight.title}
-            </a>
-          </h3>
-          <p class="text-[16px]">{highlight.text}</p>
-        </li>
-      ))}
+              <Icon name={highlight.icon} class="size-6.5" />
+            </span>
+            <h3 class="mb-2.5">
+              {href ? (
+                <a
+                  href={href}
+                  class="transition-colors duration-200 group-hover:text-accent after:absolute after:inset-0"
+                >
+                  {highlight.title}
+                </a>
+              ) : (
+                highlight.title
+              )}
+            </h3>
+            <p class="text-[16px]">{highlight.text}</p>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>

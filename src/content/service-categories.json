@@ -39,14 +39,12 @@
       {
         "icon": "wrench",
         "title": "HVAC Installation & Replacement",
-        "text": "When replacement is justified, we'll explain the available options and help you understand the investment.",
-        "service": "heating-and-cooling"
+        "text": "When replacement is justified, we'll explain the available options and help you understand the investment."
       },
       {
         "icon": "shield",
         "title": "Preventive HVAC Maintenance",
-        "text": "Regular inspections and maintenance help identify developing problems and support system performance.",
-        "service": "heating-and-cooling"
+        "text": "Regular inspections and maintenance help identify developing problems and support system performance."
       }
     ],
     "statement": {
@@ -100,8 +98,7 @@
       {
         "icon": "check",
         "title": "Commercial HVAC Installation & Replacement",
-        "text": "Equipment installation and replacement solutions based on building requirements and project needs.",
-        "service": "design-build"
+        "text": "Equipment installation and replacement solutions based on building requirements and project needs."
       }
     ],
     "reasons": {
