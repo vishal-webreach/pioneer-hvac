@@ -1,5 +1,5 @@
 # Temporary client preview on GitHub Pages:
-# https://vishal-webreach.github.io/aryaheatingandcooling/
+# https://vishal-webreach.github.io/pioneer-hvac/
 #
 # The preview build is kept out of search engines (PUBLIC_PREVIEW) and served from a
 # sub-path, so it never competes with the live domain. Delete this workflow, or turn
@@ -22,7 +22,7 @@ concurrency:
 
 env:
   PREVIEW_ORIGIN: https://vishal-webreach.github.io
-  PREVIEW_BASE: /aryaheatingandcooling
+  PREVIEW_BASE: /pioneer-hvac
 
 jobs:
   build:
