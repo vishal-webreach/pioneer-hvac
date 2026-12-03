@@ -1,0 +1,144 @@
+# =====================================================================
+# Pioneer Heating & Cooling - Apache config for https://pioneer-hvac.com
+# Copied to the site root by the build. Every page lives at /<page>/
+# (trailing slash), served from /<page>/index.html.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Basics
+# ---------------------------------------------------------------------
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Folders get their trailing slash from the rewrite below, in the same redirect as HTTPS and non-www.
+DirectorySlash Off
+ServerSignature Off
+FileETag MTime Size
+
+# Custom "page not found" page
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------
+# Redirects: one 301 straight to the final https://pioneer-hvac.com/.../ URL
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Hidden files and folders (.git, .env, ...) are not found; /.well-known/ stays reachable
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+
+  # /index.html and /about/index.html -> / and /about/
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ https://pioneer-hvac.com/$1 [R=301,L,NC]
+
+  # Trailing slash: /about -> /about/ (only for real page folders, so missing URLs go straight to the 404)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://pioneer-hvac.com/$1/ [R=301,L]
+
+  # HTTP -> HTTPS (also behind a proxy or CDN that sends X-Forwarded-Proto)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://pioneer-hvac.com%{REQUEST_URI} [R=301,L,NE]
+
+  # www -> non-www
+  RewriteCond %{HTTP_HOST} ^www\.pioneer-hvac\.com$ [NC]
+  RewriteRule ^ https://pioneer-hvac.com%{REQUEST_URI} [R=301,L,NE]
+
+  # Repeated slashes: //about// -> /about/
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/[^?\s]*//
+  RewriteRule ^(.*)$ https://pioneer-hvac.com/$1 [R=301,L,NE]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Content types and character set
+# ---------------------------------------------------------------------
+AddDefaultCharset utf-8
+<IfModule mod_mime.c>
+  AddType application/manifest+json  webmanifest
+  AddType application/xml            xml
+  AddType image/avif                 avif
+  AddType image/webp                 webp
+  AddType image/svg+xml              svg svgz
+  AddType image/x-icon               ico
+  AddType font/woff2                 woff2
+  AddType text/javascript            js mjs
+  AddType text/plain                 txt
+  AddCharset utf-8 .html .css .js .mjs .json .xml .txt .svg .webmanifest
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Compression (Brotli when the server has it, otherwise gzip)
+# ---------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json application/ld+json application/xml application/manifest+json image/svg+xml image/x-icon
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/ld+json application/xml application/manifest+json image/svg+xml image/x-icon
+</IfModule>
+
+# ---------------------------------------------------------------------
+# Browser caching
+# ---------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                         "access plus 1 week"
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType text/plain               "access plus 1 hour"
+  ExpiresByType application/xml          "access plus 1 hour"
+  ExpiresByType application/manifest+json "access plus 1 week"
+  ExpiresByType image/x-icon             "access plus 1 week"
+  ExpiresByType text/css                 "access plus 1 year"
+  ExpiresByType text/javascript          "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
+  ExpiresByType image/avif               "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Pages: always check for a newer version, so edits show up straight away
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # robots.txt, llms.txt and the sitemaps: refresh hourly
+  <FilesMatch "\.(txt|xml)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+
+  # Favicons and the web manifest keep their names, so they are cached for a week only
+  <FilesMatch "^(favicon.*|apple-touch-icon\.png|web-app-manifest-.*\.png|site\.webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # Built CSS, JS, images and fonts have a content hash in their name: cache for a year
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # -------------------------------------------------------------------
+  # Security headers
+  # -------------------------------------------------------------------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  <If "%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'">
+    Header always set Strict-Transport-Security "max-age=31536000"
+  </If>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # The 404 page must never be indexed, even when served at a missing URL
+  <Files "404.html">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </Files>
+</IfModule>
+
+# Block access to server and source files if any end up in the web root
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|bak|config|env|lock|md|ts|astro)$">
+  Require all denied
+</FilesMatch>

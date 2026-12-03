@@ -55,7 +55,8 @@ const robots = noindex || site.preview ? 'noindex, nofollow' : 'index, follow, m
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <!-- Pages kept out of search, e.g. the 404 page served at any missing URL, get no canonical -->
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={robots} />
     <meta name="author" content={site.name} />
     <meta name="geo.region" content="US-VA" />

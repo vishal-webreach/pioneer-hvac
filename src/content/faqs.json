@@ -1417,56 +1417,98 @@
     "id": "privacy-policy-faq-1",
     "page": "privacy-policy",
     "question": "What personal information do you collect?",
-    "answer": "We may ask for your first and last name, email address, phone number, location details such as your address or city, and any other details you choose to give us, such as your requirements or comments.",
+    "answer": "Your name, phone number, email address, service address, the service you need with your preferred date and time, and any details you choose to share about your property or heating and cooling system.",
     "order": 1
   },
   {
     "id": "privacy-policy-faq-2",
     "page": "privacy-policy",
     "question": "How do you use my information?",
-    "answer": "We use it to contact and support you, to provide and improve our service, to manage your requests, and to send news or offers about similar services unless you have opted out.",
+    "answer": "To respond to your requests, schedule and carry out service, contact you by phone, email or text, send reminders or offers you have agreed to receive, and improve our website and services.",
     "order": 2
   },
   {
     "id": "privacy-policy-faq-3",
     "page": "privacy-policy",
     "question": "Do you share my information with anyone?",
-    "answer": "We may share it with service providers who help us run the service or contact you, in connection with a business transfer, or for another purpose with your consent.",
+    "answer": "We do not sell or rent your information. We share it only with service providers who help run our business, with equipment manufacturers for warranties or parts, when the law requires it, as part of a business sale, or with your consent. Mobile information is never shared with third parties for marketing.",
     "order": 3
   },
   {
     "id": "privacy-policy-faq-4",
     "page": "privacy-policy",
-    "question": "How do I contact you about this Privacy Policy?",
-    "answer": "You can email us at pioneerheatingcooling@gmail.com.",
+    "question": "Can I ask you to correct or delete my information?",
+    "answer": "Yes. Contact us and we will correct or delete your personal information, unless we must keep it for legal or business record reasons. We may need to confirm your identity first.",
     "order": 4
+  },
+  {
+    "id": "privacy-policy-faq-5",
+    "page": "privacy-policy",
+    "question": "How do I contact you about this Privacy Policy?",
+    "answer": "Call us at (703) 420-5038 or email pioneerheatingcooling@gmail.com.",
+    "order": 5
   },
   {
     "id": "terms-faq-1",
     "page": "terms",
     "question": "How do I agree to receive text messages?",
-    "answer": "You must explicitly consent, for example through a sign-up form on our website, a paper form, or verbally with our customer service.",
+    "answer": "By checking the consent box on a form on our website, by texting us first, or by giving us verbal or written permission when you request service. Agreeing to receive texts is not required to buy our services.",
     "order": 1
   },
   {
     "id": "terms-faq-2",
     "page": "terms",
     "question": "What kind of messages will I receive?",
-    "answer": "Messages may include alerts, reminders, promotional offers, updates and other relevant communications. How often depends on your interaction with our services and your preferences.",
+    "answer": "Appointment confirmations and reminders, technician arrival updates, service follow-ups, maintenance reminders and, if you agree to them, occasional offers. Message frequency varies.",
     "order": 2
   },
   {
     "id": "terms-faq-3",
     "page": "terms",
     "question": "Will I be charged for the messages?",
-    "answer": "Standard message and data rates may apply, depending on the terms set by your mobile carrier.",
+    "answer": "Message and data rates may apply, based on your mobile carrier's plan.",
     "order": 3
   },
   {
     "id": "terms-faq-4",
     "page": "terms",
     "question": "How do I stop receiving messages?",
-    "answer": "Reply \"STOP\" to any of our messages at any time and you will be unsubscribed from our SMS communications.",
+    "answer": "Reply \"STOP\" to any of our messages at any time. You will receive one final message confirming you have been unsubscribed. Reply \"START\" to receive messages again, or \"HELP\" for help.",
+    "order": 4
+  },
+  {
+    "id": "terms-faq-5",
+    "page": "terms",
+    "question": "Is the price on my estimate final?",
+    "answer": "Estimates are based on what we know and can see at the time. If we find additional problems or the work changes, we will explain what we found and get your approval before doing any extra work.",
+    "order": 5
+  },
+  {
+    "id": "404-faq-1",
+    "page": "404",
+    "question": "Why am I seeing this page?",
+    "answer": "The page you asked for does not exist or has moved. Check the address for typos, or use the links on this page to find what you need.",
+    "order": 1
+  },
+  {
+    "id": "404-faq-2",
+    "page": "404",
+    "question": "How do I find the HVAC service I need?",
+    "answer": "Visit our Services page to see our residential HVAC, commercial HVAC and HVAC contract services. Not sure which one you need? Call us and we will help you decide.",
+    "order": 2
+  },
+  {
+    "id": "404-faq-3",
+    "page": "404",
+    "question": "Do you serve my area?",
+    "answer": "We serve communities across Northern Virginia and nearby Washington, DC and Maryland. See our Service Areas page, or call us to confirm coverage for your location.",
+    "order": 3
+  },
+  {
+    "id": "404-faq-4",
+    "page": "404",
+    "question": "How can I reach Pioneer HVAC right now?",
+    "answer": "Call (703) 420-5038, 24 hours a day, 7 days a week, or email pioneerheatingcooling@gmail.com.",
     "order": 4
   }
 ]

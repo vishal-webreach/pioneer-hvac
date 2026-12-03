@@ -44,14 +44,14 @@ export const site = {
   // Point this at the CRM / form handler
   formAction: '#',
   // Google "write a review" page for the business. Temporarily '#' until the renamed listing is ready.
-  // Previous link: https://g.page/r/CehQZc4BOKckEAE/review
   reviewHref: '#' as string,
-  // Business address as published on the previous website
+  // TEMPORARY dummy address, used only in the structured data. Replace it with the address on the
+  // business's Google Business Profile before launch.
   address: {
-    street: '8256 Laurel Heights Loop',
-    city: 'Lorton',
+    street: '123 Main Street',
+    city: 'Fairfax',
     region: 'VA',
-    postalCode: '22079',
+    postalCode: '22030',
     country: 'US',
   },
   termsHref: '/terms/',

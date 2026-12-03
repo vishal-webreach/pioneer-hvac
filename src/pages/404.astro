@@ -1,0 +1,100 @@
+---
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import Faq from '../components/sections/Faq.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Layout from '../layouts/Layout.astro';
+import { site, type IconName } from '../data/site';
+import { getFaqs } from '../lib/content';
+import { faqSchema } from '../lib/seo';
+
+// Served by the host for every URL that has no page (404.html), so every link here is root-relative
+// and the page is kept out of search.
+const title = `Page Not Found | ${site.name}`;
+const description = 'The page you are looking for could not be found. Explore our HVAC services, service areas or contact Pioneer HVAC.';
+
+const trail = [
+  { name: 'Home', href: '/' },
+  { name: 'Page Not Found', href: '/404/' },
+];
+
+interface Shortcut {
+  icon: IconName;
+  title: string;
+  text: string;
+  href: string;
+}
+
+const shortcuts: Shortcut[] = [
+  {
+    icon: 'wrench',
+    title: 'HVAC Services',
+    text: 'Residential and commercial heating, cooling, repair and maintenance services.',
+    href: '/services/',
+  },
+  {
+    icon: 'pin',
+    title: 'Service Areas',
+    text: 'The Northern Virginia communities we serve, plus nearby DC and Maryland.',
+    href: '/cities/',
+  },
+  {
+    icon: 'user',
+    title: 'About Pioneer HVAC',
+    text: 'Who we are and how we work: honest recommendations and quality work.',
+    href: '/about/',
+  },
+  {
+    icon: 'mail',
+    title: 'Contact Us',
+    text: 'Call, email or send us a request and we will help with the next step.',
+    href: '/contact-us/',
+  },
+];
+
+const faqs = await getFaqs('404');
+const pageUrl = new URL('/404/', Astro.site).href;
+const schema = [faqSchema(faqs, pageUrl)];
+---
+
+<Layout title={title} description={description} noindex schema={schema}>
+  <PageHero
+    title="Sorry, We Couldn't Find That Page."
+    description="The page you're looking for may have moved or no longer exists. Use the links below to find what you need, or call us any time."
+    trail={trail}
+  />
+
+  <section class="py-18 md:py-24" id="shortcuts">
+    <div class="wrap">
+      <SectionHeading eyebrow="Error 404" title="Where Would You Like to Go?" />
+      <ul class="grid gap-5.5 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          shortcuts.map((shortcut) => (
+            <li>
+              <a
+                href={shortcut.href}
+                class="group flex h-full flex-col rounded-card border border-line bg-white p-5 transition duration-200 hover:border-transparent hover:shadow-card"
+              >
+                <Icon name={shortcut.icon} class="mb-5 size-12 rounded-card bg-brand-soft p-3 text-brand" />
+                <h3 class="mb-3">{shortcut.title}</h3>
+                <p class="mb-3.5 flex-1 text-[15px]">{shortcut.text}</p>
+                <span class="flex items-center gap-2 text-[14.5px] font-bold text-ink transition-colors duration-200 group-hover:text-accent">
+                  Visit page <Icon name="arrow" class="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="/">Back to Home <Icon name="arrow" /></Button>
+        <Button href={site.phone.href} variant="dark"><Icon name="phone" /> Call {site.phone.display}</Button>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CtaBanner />
+</Layout>
