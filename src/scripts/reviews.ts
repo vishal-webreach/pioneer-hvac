@@ -2,14 +2,7 @@
 // Reviews are clamped to a few lines in CSS; the toggle only shows when text is actually cut off.
 // Each review is on the page twice (the marquee repeats the row), so both copies open together.
 
-// Listeners from the previous page, dropped when a new page is swapped in.
-let reviewListeners: AbortController | undefined;
-
 function initReviews(): void {
-  reviewListeners?.abort();
-  reviewListeners = new AbortController();
-  const { signal } = reviewListeners;
-
   const reviews = [...document.querySelectorAll<HTMLElement>('[data-review]')].flatMap((review) => {
     const text = review.querySelector<HTMLElement>('[data-review-text]');
     const toggle = review.querySelector<HTMLButtonElement>('[data-review-toggle]');
@@ -25,10 +18,16 @@ function initReviews(): void {
     });
   };
 
-  measure();
+  // Measures after the first paint, when the page is already laid out. Measuring straight away
+  // would make the browser lay out the whole page early, which holds up the first view.
+  const measureAfterPaint = (): void => {
+    requestAnimationFrame(() => setTimeout(measure));
+  };
+
+  measureAfterPaint();
   // Line count changes with the card width and once the web font has loaded.
-  window.addEventListener('resize', measure, { signal });
-  void document.fonts.ready.then(measure);
+  window.addEventListener('resize', measureAfterPaint);
+  void document.fonts.ready.then(measureAfterPaint);
 
   reviews.forEach(({ key, text, toggle }) => {
     toggle.addEventListener(
@@ -42,11 +41,10 @@ function initReviews(): void {
             review.toggle.setAttribute('aria-expanded', String(open));
             review.toggle.textContent = open ? 'Less' : 'More';
           });
-      },
-      { signal }
+      }
     );
   });
 }
 
-// Runs on first load and after every client-side navigation.
-document.addEventListener('astro:page-load', initReviews);
+// Module scripts run once the page's HTML has been parsed.
+initReviews();

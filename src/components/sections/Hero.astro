@@ -121,6 +121,7 @@ const photoWidths = (width: number) => [...[768, 1080, 1440].filter((w) => w < w
   <!-- Banner photo: behind the text under a navy shade on phones and tablets,
        beside it with a slanted left edge on wide screens -->
   <div class="absolute inset-0 lg:relative lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
+    <!-- The first photo loads straight away; the hidden ones wait (lazy, low priority) so they don't slow it down -->
     {
       slides.map((slide, index) => (
         <div
@@ -136,6 +137,7 @@ const photoWidths = (width: number) => [...[768, 1080, 1440].filter((w) => w < w
             widths={photoWidths(slide.image.width)}
             sizes="(min-width: 1024px) 50vw, 100vw"
             priority={index === 0}
+            fetchpriority={index === 0 ? undefined : 'low'}
             class="size-full scale-108 object-cover transition-transform duration-[7s] ease-out group-data-active/slide:scale-100 motion-reduce:scale-100"
           />
         </div>

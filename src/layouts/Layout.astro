@@ -1,6 +1,5 @@
 ---
 import { Font, getImage } from 'astro:assets';
-import { ClientRouter } from 'astro:transitions';
 import heroImage from '../assets/images/hero/hero.png';
 import BackToTop from '../components/layout/BackToTop.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -97,9 +96,9 @@ const robots = noindex || site.preview ? 'noindex, nofollow' : 'index, follow, m
     <meta name="apple-mobile-web-app-title" content={site.shortName} />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <Font cssVariable="--font-barlow" preload={[{ weight: 400 }, { weight: 600 }]} />
-    <Font cssVariable="--font-barlow-condensed" preload={[{ weight: 800 }]} />
-    <ClientRouter />
+    <!-- Every weight the first screen uses is preloaded, so text doesn't re-flow when a font arrives late -->
+    <Font cssVariable="--font-barlow" preload={[{ weight: 400 }, { weight: 600 }, { weight: 700 }]} />
+    <Font cssVariable="--font-barlow-condensed" preload={[{ weight: 700 }, { weight: 800 }]} />
   </head>
   <body class="bg-white font-sans text-[17px] leading-[1.65] text-body antialiased max-md:pb-16">
     <IconSprite />

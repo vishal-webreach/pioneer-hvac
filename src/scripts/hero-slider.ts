@@ -4,16 +4,11 @@
 
 const INTERVAL = 7000;
 
-// Timer and listeners from the previous page, dropped when a new page is swapped in.
+// Timer for moving to the next banner.
 let timer: number | undefined;
-let sliderListeners: AbortController | undefined;
 
 function initHeroSlider(): void {
   window.clearInterval(timer);
-  sliderListeners?.abort();
-  sliderListeners = new AbortController();
-  const { signal } = sliderListeners;
-
   const slider = document.querySelector<HTMLElement>('[data-hero-slider]');
   if (!slider) return;
 
@@ -49,19 +44,17 @@ function initHeroSlider(): void {
       () => {
         show(i);
         start();
-      },
-      { signal }
+      }
     )
   );
-  slider.addEventListener('mouseenter', stop, { signal });
-  slider.addEventListener('mouseleave', start, { signal });
-  slider.addEventListener('focusin', stop, { signal });
-  slider.addEventListener('focusout', start, { signal });
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+  slider.addEventListener('focusin', stop);
+  slider.addEventListener('focusout', start);
 
   show(0);
   start();
 }
 
-// Runs on first load and after every client-side navigation.
-document.addEventListener('astro:page-load', initHeroSlider);
-document.addEventListener('astro:before-swap', () => window.clearInterval(timer));
+// Module scripts run once the page's HTML has been parsed.
+initHeroSlider();

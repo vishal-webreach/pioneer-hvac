@@ -1,14 +1,7 @@
 // Quote forms: the service type list follows the chosen service,
 // and the date picker cannot go back before today.
 
-// Listeners from the previous page, dropped when a new page is swapped in.
-let quoteListeners: AbortController | undefined;
-
 function initQuoteForm(): void {
-  quoteListeners?.abort();
-  quoteListeners = new AbortController();
-  const { signal } = quoteListeners;
-
   // The form is on the page more than once: under the hero and in the quote dialog.
   document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
     const service = form.querySelector<HTMLSelectElement>('select[name="service"]');
@@ -27,9 +20,9 @@ function initQuoteForm(): void {
       serviceType.disabled = types.length === 0;
     };
 
-    service.addEventListener('change', syncServiceTypes, { signal });
+    service.addEventListener('change', syncServiceTypes);
     // Resetting the form clears the service after this event, so wait a tick.
-    form.addEventListener('reset', () => setTimeout(syncServiceTypes), { signal });
+    form.addEventListener('reset', () => setTimeout(syncServiceTypes));
     syncServiceTypes();
 
     const now = new Date();
@@ -43,5 +36,5 @@ function initQuoteForm(): void {
   });
 }
 
-// Runs on first load and after every client-side navigation.
-document.addEventListener('astro:page-load', initQuoteForm);
+// Module scripts run once the page's HTML has been parsed.
+initQuoteForm();
