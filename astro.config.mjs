@@ -13,6 +13,8 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      // The thank-you page is only reached from the forms and is kept out of search
+      filter: (page) => new URL(page).pathname !== '/thank-you/',
       // Date of the build, on every page
       lastmod: new Date(),
       // How often each kind of page changes and how important it is; first match wins

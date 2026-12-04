@@ -1,0 +1,23 @@
+---
+// Shared by every form that posts to the form handler:
+// - a spam trap: a field people never see; bots that fill it in are ignored by the handler
+// - the message shown when a request could not be sent, filled in by the form script
+interface Props {
+  idPrefix: string;
+  class?: string;
+}
+
+const { idPrefix, class: className } = Astro.props;
+---
+
+<div class="absolute -left-2500 size-px overflow-hidden" aria-hidden="true">
+  <label for={`${idPrefix}-website`}>Leave this field empty</label>
+  <input id={`${idPrefix}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+</div>
+<p
+  role="alert"
+  data-form-status
+  hidden
+  class:list={['rounded-card border border-accent/30 bg-accent/6 px-4 py-3 text-[15px] font-semibold text-accent-dark', className]}
+>
+</p>

@@ -142,3 +142,8 @@ AddDefaultCharset utf-8
 <FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|bak|config|env|lock|md|ts|astro)$">
   Require all denied
 </FilesMatch>
+
+# The form handler's settings hold the SendGrid API key: never serve them, even if PHP stops running
+<FilesMatch "^mail-config.*\.php$">
+  Require all denied
+</FilesMatch>

@@ -23,3 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+
+# SendGrid settings for the form handler (holds the API key)
+public/api/mail-config.php

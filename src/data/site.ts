@@ -41,8 +41,10 @@ export const site = {
   },
   // True only for the client preview build; keeps every page out of search engines
   preview: import.meta.env.PUBLIC_PREVIEW === 'true',
-  // Point this at the CRM / form handler
-  formAction: '#',
+  // Form handler (public/api/send-mail.php): emails each request through SendGrid
+  formAction: '/api/send-mail.php',
+  // Where the forms send people after a request is sent
+  thankYouHref: '/thank-you/',
   // Google "write a review" page for the business. Temporarily '#' until the renamed listing is ready.
   reviewHref: '#' as string,
   // TEMPORARY dummy address, used only in the structured data. Replace it with the address on the

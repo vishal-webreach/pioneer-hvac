@@ -3,6 +3,7 @@ import { site } from '../../data/site';
 import { getServiceGroups } from '../../lib/content';
 import Button from './Button.astro';
 import FormField from './FormField.astro';
+import FormStatus from './FormStatus.astro';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -30,16 +31,19 @@ const serviceTypes = Object.fromEntries(
   action={site.formAction}
   method="post"
   data-quote-form
+  data-mail-form
+  data-thank-you={site.thankYouHref}
+  data-error-message={`Sorry, we couldn't send your request. Please try again or call us at ${site.phone.display}.`}
   data-service-types={JSON.stringify(serviceTypes)}
   class={className}
 >
   <input type="hidden" name="formType" value={isAppointment ? 'Appointment request' : 'Free quote request'} />
   <slot />
-  <div class:list={['grid items-end gap-3', columns]}>
-    <FormField id={`${idPrefix}-name`} name="name" label="Full Name" autocomplete="name" required />
-    <FormField id={`${idPrefix}-email`} name="email" label="Email ID" type="email" autocomplete="email" required />
-    <FormField id={`${idPrefix}-phone`} name="phone" label="Phone No" type="tel" autocomplete="tel" required />
-    <FormField id={`${idPrefix}-address`} name="address" label="Full Address" autocomplete="street-address" required />
+  <div class:list={['grid items-start gap-3', columns]}>
+    <FormField id={`${idPrefix}-name`} name="name" label="Full Name" autocomplete="name" maxlength={100} required />
+    <FormField id={`${idPrefix}-email`} name="email" label="Email ID" type="email" autocomplete="email" maxlength={254} required />
+    <FormField id={`${idPrefix}-phone`} name="phone" label="Phone No" type="tel" autocomplete="tel" maxlength={20} required />
+    <FormField id={`${idPrefix}-address`} name="address" label="Full Address" autocomplete="street-address" maxlength={200} required />
     <FormField
       id={`${idPrefix}-service`}
       name="service"
@@ -71,8 +75,9 @@ const serviceTypes = Object.fromEntries(
         <FormField id={`${idPrefix}-date`} name="serviceDate" label="Service Date" type="date" required />
       )
     }
-    <FormField id={`${idPrefix}-message`} name="message" label="Additional Info" />
+    <FormField id={`${idPrefix}-message`} name="message" label="Additional Info" maxlength={2000} />
   </div>
+  <FormStatus idPrefix={idPrefix} class="mt-4" />
   <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
     <Button type="submit" size="field" class="max-sm:w-full">
       {isAppointment ? 'Request Appointment' : 'Request Service'} <Icon name="arrow" />
@@ -86,4 +91,5 @@ const serviceTypes = Object.fromEntries(
 
 <script>
   import '../../scripts/quote-form.ts';
+  import '../../scripts/mail-form.ts';
 </script>

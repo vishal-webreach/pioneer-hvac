@@ -8,6 +8,8 @@ interface Props {
   as?: 'input' | 'select' | 'textarea';
   type?: 'text' | 'tel' | 'email' | 'date' | 'datetime-local';
   autocomplete?: HTMLAttributes<'input'>['autocomplete'];
+  inputmode?: HTMLAttributes<'input'>['inputmode'];
+  maxlength?: number;
   required?: boolean;
   disabled?: boolean;
   /** Options for `as="select"`. */
@@ -23,6 +25,8 @@ const {
   as = 'input',
   type = 'text',
   autocomplete,
+  inputmode,
+  maxlength,
   required = false,
   disabled = false,
   options = [],
@@ -30,8 +34,11 @@ const {
   class: className,
 } = Astro.props;
 
+// The form script fills in the error below the field and marks the field invalid.
+const errorId = `${id}-error`;
+
 const control =
-  'w-full rounded-card border-[1.5px] border-line bg-soft px-3.75 text-[16px] text-ink transition duration-200 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/14 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-card border-[1.5px] border-line bg-soft px-3.75 text-[16px] text-ink transition duration-200 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/14 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-accent aria-[invalid=true]:focus:ring-accent/14';
 ---
 
 <div class={className}>
@@ -47,17 +54,20 @@ const control =
         ))}
       </select>
     ) : as === 'textarea' ? (
-      <textarea id={id} name={name} required={required} class:list={[control, 'block min-h-26 resize-y py-3.25']} />
+      <textarea id={id} name={name} required={required} maxlength={maxlength} class:list={[control, 'block min-h-26 resize-y py-3.25']} />
     ) : (
       <input
         id={id}
         name={name}
         type={type}
         autocomplete={autocomplete}
+        inputmode={inputmode}
+        maxlength={maxlength}
         required={required}
         disabled={disabled}
         class:list={[control, 'h-12.5']}
       />
     )
   }
+  <p id={errorId} class="mt-1.5 text-[14px] leading-snug font-semibold text-accent-dark" data-field-error hidden></p>
 </div>

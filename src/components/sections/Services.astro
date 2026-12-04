@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { IconName } from '../../data/site';
-import { categoryPath, getServiceGroups, servicePath } from '../../lib/content';
+import { categoryPath, getServiceGroups } from '../../lib/content';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -36,20 +36,17 @@ const cards: Record<string, { title?: string; summary: string; button: string }>
   },
 };
 
-/** Smaller cards below the category cards. `service` is the id of the service page a card links to;
- * cards without one have no page of their own and aren't links. */
-const highlights: { icon: IconName; title: string; text: string; service?: string }[] = [
+/** Smaller cards below the category cards; text only, not links. */
+const highlights: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'snow',
     title: 'AC Repair',
     text: 'AC blowing warm air? Not cooling evenly? Our team diagnoses the problem and explains the repair options before work begins.',
-    service: 'ac-repair',
   },
   {
     icon: 'flame',
     title: 'Heating Repair',
     text: 'When your heating system stops working, you need a dependable solution. We identify the issue and recommend the work your system actually needs.',
-    service: 'heating-and-cooling',
   },
   {
     icon: 'wrench',
@@ -60,21 +57,10 @@ const highlights: { icon: IconName; title: string; text: string; service?: strin
     icon: 'clock',
     title: 'Emergency HVAC Service',
     text: "Heating and cooling problems don't follow a convenient schedule. Contact our team for emergency HVAC assistance, 24 hours a day.",
-    service: 'emergency-hvac',
   },
 ];
 
 const serviceGroups = await getServiceGroups();
-
-/** Path of a service's page by its id, or undefined when the card has no page. */
-const highlightPath = (id?: string) => {
-  if (!id) return undefined;
-  for (const { category, services } of serviceGroups) {
-    const service = services.find((item) => item.id === id);
-    if (service) return servicePath(category, service);
-  }
-  return undefined;
-};
 
 // Number tag colors, in turn: red, navy, blue
 const numberColors = ['bg-accent', 'bg-navy', 'bg-brand'];
@@ -131,42 +117,20 @@ const numberColors = ['bg-accent', 'bg-navy', 'bg-brand'];
     </div>
 
     <ul class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {highlights.map((highlight, index) => {
-        const href = highlightPath(highlight.service);
-        return (
-          <li
+      {highlights.map((highlight, index) => (
+        <li class="rounded-card border border-line bg-soft p-6">
+          <span
             class:list={[
-              'group relative rounded-card border border-line bg-soft p-6',
-              // Only cards that link to a page react to the pointer
-              href &&
-                'transition duration-250 hover:-translate-y-1 hover:border-transparent hover:bg-white hover:shadow-card',
+              'mb-4.5 grid size-13 place-items-center rounded-card text-white',
+              index % 2 === 0 ? 'bg-cool' : 'bg-heat',
             ]}
           >
-            <span
-              class:list={[
-                'mb-4.5 grid size-13 place-items-center rounded-card text-white',
-                href && 'transition-transform duration-250 group-hover:scale-106',
-                index % 2 === 0 ? 'bg-cool' : 'bg-heat',
-              ]}
-            >
-              <Icon name={highlight.icon} class="size-6.5" />
-            </span>
-            <h3 class="mb-2.5">
-              {href ? (
-                <a
-                  href={href}
-                  class="transition-colors duration-200 group-hover:text-accent after:absolute after:inset-0"
-                >
-                  {highlight.title}
-                </a>
-              ) : (
-                highlight.title
-              )}
-            </h3>
-            <p class="text-[16px]">{highlight.text}</p>
-          </li>
-        );
-      })}
+            <Icon name={highlight.icon} class="size-6.5" />
+          </span>
+          <h3 class="mb-2.5">{highlight.title}</h3>
+          <p class="text-[16px]">{highlight.text}</p>
+        </li>
+      ))}
     </ul>
   </div>
 </section>

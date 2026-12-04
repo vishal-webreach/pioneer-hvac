@@ -1510,5 +1510,33 @@
     "question": "How can I reach Pioneer HVAC right now?",
     "answer": "Call (703) 420-5038, 24 hours a day, 7 days a week, or email pioneerheatingcooling@gmail.com.",
     "order": 4
+  },
+  {
+    "id": "thank-you-faq-1",
+    "page": "thank-you",
+    "question": "When will someone contact me?",
+    "answer": "A member of our team will review your request and contact you shortly to confirm the details. If your heating or cooling problem is urgent, call (703) 420-5038, 24 hours a day, 7 days a week.",
+    "order": 1
+  },
+  {
+    "id": "thank-you-faq-2",
+    "page": "thank-you",
+    "question": "I didn't get a confirmation email. Did my request go through?",
+    "answer": "If you reached this page, your request was sent. The confirmation email can take a few minutes to arrive, so check your spam or promotions folder too. Still nothing? Call (703) 420-5038 and we will confirm we have your request.",
+    "order": 2
+  },
+  {
+    "id": "thank-you-faq-3",
+    "page": "thank-you",
+    "question": "What if my HVAC problem is an emergency?",
+    "answer": "Don't wait for a reply. Call (703) 420-5038 right away. We offer 24/7 emergency service for heating and cooling problems.",
+    "order": 3
+  },
+  {
+    "id": "thank-you-faq-4",
+    "page": "thank-you",
+    "question": "How do I change or add details to my request?",
+    "answer": "Reply to the confirmation email or call (703) 420-5038, and we will update your request.",
+    "order": 4
   }
 ]

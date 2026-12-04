@@ -1,0 +1,81 @@
+---
+import CtaBanner from '../components/sections/CtaBanner.astro';
+import Faq from '../components/sections/Faq.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Layout from '../layouts/Layout.astro';
+import { site, type IconName } from '../data/site';
+import { getFaqs } from '../lib/content';
+import { faqSchema } from '../lib/seo';
+
+// Shown after a form request is sent. Only reached from the forms, so it is kept out of search and the sitemap.
+const title = `Thank You | ${site.name}`;
+const description = 'Thank you for contacting Pioneer HVAC. We have received your request and our team will contact you shortly.';
+
+const trail = [
+  { name: 'Home', href: '/' },
+  { name: 'Thank You', href: site.thankYouHref },
+];
+
+interface Step {
+  icon: IconName;
+  title: string;
+  text: string;
+}
+
+const steps: Step[] = [
+  {
+    icon: 'mail',
+    title: 'Check Your Inbox',
+    text: "We've sent a confirmation email with a copy of your request. If you don't see it, check your spam folder.",
+  },
+  {
+    icon: 'phone',
+    title: "We'll Contact You",
+    text: 'A member of our team will review your request and contact you shortly to confirm the details.',
+  },
+  {
+    icon: 'wrench',
+    title: 'We Help You Take the Next Step',
+    text: 'We will explain your options clearly and schedule a visit at a time that works for you.',
+  },
+];
+
+const faqs = await getFaqs('thank-you');
+const pageUrl = new URL(site.thankYouHref, Astro.site).href;
+const schema = [faqSchema(faqs, pageUrl)];
+---
+
+<Layout title={title} description={description} noindex schema={schema}>
+  <PageHero
+    title="Thank You! We've Received Your Request."
+    description="Our team will contact you shortly. Need help right now? Call us any time, 24 hours a day, 7 days a week."
+    trail={trail}
+  />
+
+  <section class="py-18 md:py-24" id="next-steps">
+    <div class="wrap">
+      <SectionHeading eyebrow="Request Sent" title="What Happens Next?" />
+      <ol class="grid gap-5.5 md:grid-cols-3">
+        {
+          steps.map((step) => (
+            <li class="flex h-full flex-col rounded-card border border-line bg-white p-5">
+              <Icon name={step.icon} class="mb-5 size-12 rounded-card bg-brand-soft p-3 text-brand" />
+              <h3 class="mb-3">{step.title}</h3>
+              <p class="text-[15px]">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href="/">Back to Home <Icon name="arrow" /></Button>
+        <Button href={site.phone.href} variant="dark"><Icon name="phone" /> Call {site.phone.display}</Button>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CtaBanner />
+</Layout>

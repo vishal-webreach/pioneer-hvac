@@ -3,6 +3,7 @@ import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import FormField from '../ui/FormField.astro';
+import FormStatus from '../ui/FormStatus.astro';
 import Icon from '../ui/Icon.astro';
 
 const reasons = [
@@ -56,13 +57,21 @@ const serviceOptions = [
         </ul>
       </div>
 
-      <form action={site.formAction} method="post" class="bg-white px-5.5 py-9 text-body sm:px-11 sm:py-12">
+      <form
+        action={site.formAction}
+        method="post"
+        data-mail-form
+        data-thank-you={site.thankYouHref}
+        data-error-message={`Sorry, we couldn't send your request. Please try again or call us at ${site.phone.display}.`}
+        class="relative bg-white px-5.5 py-9 text-body sm:px-11 sm:py-12"
+      >
+        <input type="hidden" name="formType" value="Contact request" />
         <h3 class="mb-5 font-display text-[32px] font-extrabold uppercase">How can we help?</h3>
         <div class="mb-4 grid gap-4 sm:grid-cols-2">
-          <FormField id="name" name="name" label="Full Name" autocomplete="name" required />
-          <FormField id="phone" name="phone" label="Phone Number" type="tel" autocomplete="tel" required />
-          <FormField id="email" name="email" label="Email Address" type="email" autocomplete="email" required />
-          <FormField id="zip" name="zip" label="ZIP Code" autocomplete="postal-code" required />
+          <FormField id="name" name="name" label="Full Name" autocomplete="name" maxlength={100} required />
+          <FormField id="phone" name="phone" label="Phone Number" type="tel" autocomplete="tel" maxlength={20} required />
+          <FormField id="email" name="email" label="Email Address" type="email" autocomplete="email" maxlength={254} required />
+          <FormField id="zip" name="zip" label="ZIP Code" autocomplete="postal-code" inputmode="numeric" maxlength={10} required />
         </div>
         <FormField
           id="service"
@@ -74,9 +83,14 @@ const serviceOptions = [
           required
           class="mb-4"
         />
-        <FormField id="message" name="message" label="Brief Description of the Problem" as="textarea" class="mb-4" />
+        <FormField id="message" name="message" label="Brief Description of the Problem" as="textarea" maxlength={2000} class="mb-4" />
+        <FormStatus idPrefix="contact" class="mb-4" />
         <Button type="submit" class="w-full">Request Service <Icon name="arrow" /></Button>
       </form>
     </div>
   </div>
 </section>
+
+<script>
+  import '../../scripts/mail-form.ts';
+</script>
