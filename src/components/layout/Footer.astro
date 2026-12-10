@@ -15,7 +15,8 @@ const quickLinks: { label: string; href: string; external?: boolean }[] = [
   { label: 'Service Areas', href: '/cities/' },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Contact', href: '/contact-us/' },
-  { label: 'Review Us', href: site.reviewHref, external: site.reviewHref !== '#' },
+  // Hidden until the Google review link is set in site.ts
+  ...(site.reviewHref !== '#' ? [{ label: 'Review Us', href: site.reviewHref, external: true }] : []),
 ];
 
 const year = new Date().getFullYear();

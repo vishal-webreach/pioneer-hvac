@@ -31,7 +31,14 @@ const edgeColors = ['border-t-accent', 'border-t-glow', 'border-t-[#ff7a45]'];
       description="The best measure of an HVAC company is what customers say after the work is done. Read what homeowners have shared about their experience with Pioneer HVAC."
       dark
     >
-      <Button href={site.reviewHref} external={site.reviewHref !== '#'} variant="ghost">Review Us</Button>
+      {/* Hidden until the Google review link is set in site.ts */}
+      {
+        site.reviewHref !== '#' && (
+          <Button href={site.reviewHref} external variant="ghost">
+            Review Us
+          </Button>
+        )
+      }
     </SectionHeading>
   </div>
 

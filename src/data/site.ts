@@ -45,7 +45,8 @@ export const site = {
   formAction: '/api/send-mail.php',
   // Where the forms send people after a request is sent
   thankYouHref: '/thank-you/',
-  // Google "write a review" page for the business. Temporarily '#' until the renamed listing is ready.
+  // Google "write a review" page for the business. Temporarily '#' until the renamed listing is ready;
+  // while it is '#', the Review Us buttons (reviews section and footer) are hidden.
   reviewHref: '#' as string,
   // TEMPORARY dummy address, used only in the structured data. Replace it with the address on the
   // business's Google Business Profile before launch.
