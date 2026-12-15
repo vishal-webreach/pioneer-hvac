@@ -138,19 +138,19 @@ $business = $config['business_name'] ?? 'Pioneer Heating & Cooling';
 $phone = $config['business_phone'] ?? '';
 $customerName = oneLine($values['name']);
 $firstName = preg_split('/\s+/', $customerName)[0];
-$page = filter_var($_SERVER['HTTP_REFERER'] ?? '', FILTER_VALIDATE_URL) ?: '';
+// Logo at the top of both emails. A fixed address, since the site's own logo file is renamed on every build.
+$logoUrl = $config['logo_url'] ?? 'https://pioneer-hvac.com/email-logo.png';
 $sentAt = date('F j, Y \a\t g:i A T');
 
 // To the business: every detail, and a reply goes straight to the customer.
-$teamText = "New {$formType} from the website.\n\n" . textRows($rows)
-    . ($page ? "\nSent from: {$page}" : '') . "\nReceived: {$sentAt}\n";
+$teamText = "New {$formType} from the website.\n\n" . textRows($rows) . "\nReceived: {$sentAt}\n";
 $teamHtml = emailHtml(
     $business,
+    $logoUrl,
     "New {$formType}",
     '<p style="margin:0 0 16px">A customer sent a ' . esc(strtolower($formType)) . ' from the website. Reply to this email to answer them directly.</p>'
         . htmlRows($rows)
         . '<p style="margin:16px 0 0;font-size:13px;color:#4f5d6e">'
-        . ($page ? 'Sent from: <a href="' . esc($page) . '" style="color:#1e8ccc">' . esc($page) . '</a><br>' : '')
         . 'Received: ' . esc($sentAt) . '</p>'
 );
 
@@ -161,6 +161,7 @@ $customerText = "Hi {$firstName},\n\nThank you for contacting {$business}. We've
     . "Here is a copy of your request:\n\n" . textRows($rows) . "\n{$business}\n";
 $customerHtml = emailHtml(
     $business,
+    $logoUrl,
     'We received your request',
     '<p style="margin:0 0 12px">Hi ' . esc($firstName) . ',</p>'
         . '<p style="margin:0 0 12px">Thank you for contacting ' . esc($business) . '. We\'ve received your '
@@ -376,13 +377,13 @@ function htmlRows(array $rows): string
 }
 
 /** Wraps an email body in a simple branded layout. */
-function emailHtml(string $business, string $heading, string $body): string
+function emailHtml(string $business, string $logoUrl, string $heading, string $body): string
 {
     return '<!doctype html><html><body style="margin:0;padding:0;background:#f3f6fa">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#f3f6fa"><tr><td align="center" style="padding:24px 12px">'
         . '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;background:#ffffff;border-top:4px solid #d7262b;border-radius:6px">'
         . '<tr><td style="padding:28px 28px 8px;font-family:Arial,sans-serif">'
-        . '<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1e8ccc">' . esc($business) . '</p>'
+        . '<img src="' . esc($logoUrl) . '" width="220" height="73" alt="' . esc($business) . '" style="display:block;width:220px;max-width:100%;height:auto;margin:0 0 20px;border:0">'
         . '<h1 style="margin:0;font-size:24px;color:#0f1f33">' . esc($heading) . '</h1></td></tr>'
         . '<tr><td style="padding:16px 28px 28px;font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#4f5d6e">' . $body . '</td></tr>'
         . '</table></td></tr></table></body></html>';
