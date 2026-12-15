@@ -11,6 +11,9 @@ neighborhoods:
   - Faircrest
   - London Towne
   - Newgate
+  - Old Centreville
+  - Country Club Manor
+  - Sully Estates
 zipCodes:
   - "20120"
   - "20121"

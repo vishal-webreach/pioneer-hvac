@@ -12,6 +12,9 @@ neighborhoods:
   - One Loudoun
   - Belmont Country Club
   - Belmont Greene
+  - Loudoun Valley Estates
+  - Moorefield Station
+  - Goose Creek Village
 zipCodes:
   - "20147"
   - "20148"

@@ -10,6 +10,8 @@ neighborhoods:
   - Cherry Run
   - Signal Hill
   - Longwood Knolls
+  - Burke Village
+  - Kings Park
 zipCodes:
   - "22015"
 ---

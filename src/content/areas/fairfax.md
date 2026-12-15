@@ -11,6 +11,9 @@ neighborhoods:
   - Mantua
   - Kings Park West
   - Greenbriar
+  - Penderbrook
+  - Fairfax Villa
+  - Mosby Woods
 zipCodes:
   - "22030"
   - "22031"

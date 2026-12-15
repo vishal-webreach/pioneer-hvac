@@ -13,6 +13,11 @@ neighborhoods:
   - Kirkdale
   - Lindendale
   - Mapledale
+  - Evansdale
+  - Glendale
+  - Princedale
+  - Queensdale
+  - Ridgedale
 zipCodes:
   - "22193"
 ---

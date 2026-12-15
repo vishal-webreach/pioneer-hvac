@@ -13,6 +13,8 @@ neighborhoods:
   - Exeter
   - Kincaid Forest
   - Woodlea Manor
+  - Raspberry Falls
+  - Village at Leesburg
 zipCodes:
   - "20175"
   - "20176"

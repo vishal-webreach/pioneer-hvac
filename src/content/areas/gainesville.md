@@ -10,6 +10,7 @@ neighborhoods:
   - Lake Manassas
   - Piedmont
   - Wentworth Green
+  - Somerset Crossing
 zipCodes:
   - "20155"
 ---

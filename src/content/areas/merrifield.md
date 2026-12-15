@@ -6,6 +6,9 @@ seoTitle: HVAC Repair & Installation in Merrifield, VA | Pioneer HVAC
 seoDescription: 24/7 heating and cooling repair, maintenance and installation in Merrifield, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
 neighborhoods:
   - Mosaic District
+  - Merrifield Town Center
+  - Woodburn
+  - Mantua
 zipCodes:
   - "22031"
 ---

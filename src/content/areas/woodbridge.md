@@ -10,6 +10,10 @@ neighborhoods:
   - Potomac Mills
   - Marumsco
   - Rippon Landing
+  - Old Bridge
+  - Featherstone
+  - Neabsco
+  - River Oaks
 zipCodes:
   - "22191"
   - "22192"

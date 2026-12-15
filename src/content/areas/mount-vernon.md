@@ -10,6 +10,9 @@ neighborhoods:
   - Stratford Landing
   - Woodlawn
   - Riverside Estates
+  - Waynewood
+  - Wellington
+  - Collingwood
 zipCodes:
   - "22306"
   - "22308"

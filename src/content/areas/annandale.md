@@ -11,6 +11,10 @@ neighborhoods:
   - Sleepy Hollow Woods
   - Truro
   - Broyhill Crest
+  - Ossian Hall
+  - Pine Ridge
+  - Columbia Pines
+  - Annandale Acres
 zipCodes:
   - "22003"
 ---

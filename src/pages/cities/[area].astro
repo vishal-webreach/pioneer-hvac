@@ -39,6 +39,16 @@ const trail = [
   { name: area.data.name, href: Astro.url.pathname },
 ];
 
+// Local Coverage section: the area's neighborhoods, or its ZIP codes when it has no neighborhoods listed.
+const { neighborhoods, zipCodes } = area.data;
+const coverageItems = neighborhoods ?? zipCodes?.map((zip) => `ZIP ${zip}`);
+/** "a", "a and b", "a, b and c" */
+const listText = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : (items[0] ?? '');
+const coverageDescription = neighborhoods
+  ? zipCodes && `Covering ${area.data.name} ${zipCodes.length > 1 ? 'ZIP codes' : 'ZIP code'} ${listText(zipCodes)}.`
+  : `Covering all of ${area.data.name}${area.data.county ? ` in ${area.data.county}` : ''}.`;
+
 // Each area has its own questions, stored under the area's id.
 const faqs = await getFaqs(area.id);
 const origin = new URL('/', Astro.site).href;
@@ -116,26 +126,24 @@ const schema = [
   </section>
 
   <!-- Gap before the gray section below; without one, the white section that follows brings its own -->
-  <div class:list={[area.data.neighborhoods && 'pb-18 md:pb-24']}>
+  <div class:list={[coverageItems && 'pb-18 md:pb-24']}>
     <QuickQuote />
   </div>
 
   {
-    area.data.neighborhoods && (
+    coverageItems && (
       <section class="bg-soft py-18 md:py-24" id="neighborhoods">
         <div class="wrap">
           <SectionHeading
             eyebrow="Local Coverage"
-            title={`Neighborhoods We Serve in ${area.data.name}`}
-            description={
-              area.data.zipCodes && `Covering ${area.data.name} ZIP codes ${area.data.zipCodes.join(' and ')}.`
-            }
+            title={neighborhoods ? `Neighborhoods We Serve in ${area.data.name}` : `ZIP Codes We Serve in ${area.data.name}`}
+            description={coverageDescription}
           />
           <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {area.data.neighborhoods.map((neighborhood) => (
+            {coverageItems.map((item) => (
               <li class="flex items-center gap-3 rounded-card border border-line bg-white px-4 py-3.5 text-[15px] font-semibold text-ink">
                 <Icon name="pin" class="size-4.5 flex-none text-brand" />
-                {neighborhood}
+                {item}
               </li>
             ))}
           </ul>

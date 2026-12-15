@@ -11,6 +11,10 @@ neighborhoods:
   - Newington Forest
   - Saratoga
   - Orange Hunt
+  - Ravensworth
+  - Rolling Valley
+  - Cardinal Forest
+  - Loisdale
 zipCodes:
   - "22150"
   - "22151"

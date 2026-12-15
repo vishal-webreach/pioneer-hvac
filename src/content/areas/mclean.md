@@ -11,6 +11,9 @@ neighborhoods:
   - Franklin Park
   - West McLean
   - McLean Hamlet
+  - Kent Gardens
+  - Evermay
+  - Bryn Mawr
 zipCodes:
   - "22101"
   - "22102"
