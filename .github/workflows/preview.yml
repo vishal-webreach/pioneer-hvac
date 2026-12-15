@@ -39,6 +39,8 @@ jobs:
         run: npx astro build --site "$PREVIEW_ORIGIN" --base "$PREVIEW_BASE"
         env:
           PUBLIC_PREVIEW: 'true'
+          # Address suggestions: set the GOOGLE_MAPS_API_KEY repository variable to turn them on
+          PUBLIC_GOOGLE_MAPS_API_KEY: ${{ vars.GOOGLE_MAPS_API_KEY }}
       - name: Point root-relative links at the preview sub-path
         run: node .github/scripts/prefix-base.mjs dist "$PREVIEW_BASE"
       - uses: actions/upload-pages-artifact@v3

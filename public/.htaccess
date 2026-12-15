@@ -125,7 +125,9 @@ AddDefaultCharset utf-8
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # No Cross-Origin-Opener-Policy: "same-origin" cuts the page off from the window that opened it,
+  # so Google Tag Assistant (Tag Manager's Preview mode) cannot connect to the site
+  Header always unset Cross-Origin-Opener-Policy
   <If "%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'">
     Header always set Strict-Transport-Security "max-age=31536000"
   </If>

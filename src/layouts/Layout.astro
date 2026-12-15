@@ -51,8 +51,10 @@ const robots = noindex || site.preview ? 'noindex, nofollow' : 'index, follow, m
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (Tag Manager container GTM-PXK9QQ43): first in <head>, as Google asks; once per page -->
+    <!-- Google tag (Tag Manager containers GTM-PXK9QQ43 and GTM-P24F683X): first in <head>, as Google asks.
+         Both containers share the one dataLayer set up below, so it is set up once per page. -->
     <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXK9QQ43"></script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-P24F683X"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
