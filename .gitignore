@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # SendGrid settings for the form handler (holds the API key)
 public/api/mail-config.php
+
+# Editor settings (each developer keeps their own)
+.vscode/settings.json
