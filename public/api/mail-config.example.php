@@ -13,7 +13,7 @@ return [
     'from_name' => 'Pioneer Heating & Cooling',
 
     // Who receives the website requests. Separate several addresses with commas.
-    'to_email' => 'pioneerheatingcooling@gmail.com',
+    'to_email' => 'pioneerhvacdmv@gmail.com',
 
     // Visible copy of every website request sent to to_email. Separate several addresses with commas; '' for none.
     'cc_email' => '',
@@ -29,7 +29,7 @@ return [
     'confirmation_bcc_email' => '',
 
     // Where customers' replies to the confirmation email go. Defaults to the first to_email address.
-    'reply_to_email' => 'pioneerheatingcooling@gmail.com',
+    'reply_to_email' => 'pioneerhvacdmv@gmail.com',
 
     // Shown in the emails and in error messages.
     'business_name' => 'Pioneer Heating & Cooling',

@@ -91,6 +91,10 @@ const bottomLinkClass = 'transition-colors duration-200 hover:text-white';
           <a href={site.email.href} class={linkClass}>{site.email.display}</a>
         </li>
         <li class={contactClass}>
+          <Icon name="pin" class="size-4.5 flex-none text-accent" />
+          <a href={site.address.mapsHref} target="_blank" rel="noopener" class={linkClass}>{site.address.display}</a>
+        </li>
+        <li class={contactClass}>
           <Icon name="clock" class="size-4.5 text-accent" />
           <span>Monday &ndash; Sunday &middot; Open 24 Hours</span>
         </li>

@@ -36,8 +36,8 @@ export const site = {
     href: 'tel:+17034205038',
   },
   email: {
-    display: 'pioneerheatingcooling@gmail.com',
-    href: 'mailto:pioneerheatingcooling@gmail.com',
+    display: 'pioneerhvacdmv@gmail.com',
+    href: 'mailto:pioneerhvacdmv@gmail.com',
   },
   // True only for the client preview build; keeps every page out of search engines
   preview: import.meta.env.PUBLIC_PREVIEW === 'true',
@@ -48,14 +48,16 @@ export const site = {
   // Google "write a review" page for the business. Temporarily '#' until the renamed listing is ready;
   // while it is '#', the Review Us buttons (reviews section and footer) are hidden.
   reviewHref: '#' as string,
-  // TEMPORARY dummy address, used only in the structured data. Replace it with the address on the
-  // business's Google Business Profile before launch.
+  // Business address: shown in the footer and on the contact page, and used in the structured data
   address: {
-    street: '123 Main Street',
-    city: 'Fairfax',
+    street: '8256 Laurel Heights Loop',
+    city: 'Lorton',
     region: 'VA',
-    postalCode: '22030',
+    postalCode: '22079',
     country: 'US',
+    display: '8256 Laurel Heights Loop, Lorton, VA 22079',
+    // Google Maps directions to the address
+    mapsHref: 'https://www.google.com/maps/search/?api=1&query=8256+Laurel+Heights+Loop%2C+Lorton%2C+VA+22079',
   },
   termsHref: '/terms/',
   privacyHref: '/privacy-policy/',

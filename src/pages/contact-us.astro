@@ -24,7 +24,7 @@ interface ContactMethod {
   icon: IconName;
   title: string;
   text: string;
-  link: { label: string; href: string };
+  link: { label: string; href: string; external?: boolean };
 }
 
 const methods: ContactMethod[] = [
@@ -42,9 +42,9 @@ const methods: ContactMethod[] = [
   },
   {
     icon: 'pin',
-    title: 'Service Area',
-    text: 'Northern Virginia, Washington, DC and nearby Maryland communities. Contact us to confirm coverage.',
-    link: { label: 'View service areas', href: '/cities/' },
+    title: 'Our Office',
+    text: site.address.display,
+    link: { label: 'Get directions', href: site.address.mapsHref, external: true },
   },
   {
     icon: 'clock',
@@ -90,6 +90,8 @@ const schema = [
               <p class="mb-3.5 flex-1 text-[15px]">{method.text}</p>
               <a
                 href={method.link.href}
+                target={method.link.external ? '_blank' : undefined}
+                rel={method.link.external ? 'noopener' : undefined}
                 class="text-[14.5px] font-bold wrap-anywhere text-ink transition-colors duration-200 hover:text-accent"
               >
                 {method.link.label}
