@@ -33,7 +33,7 @@ return [
 
     // Shown in the emails and in error messages.
     'business_name' => 'Pioneer Heating & Cooling',
-    'business_phone' => '(703) 420-5038',
+    'business_phone' => '(703) 703-1907',
 
     // Used for "today" when checking dates, and for the times in the emails.
     'timezone' => 'America/New_York',

@@ -32,8 +32,8 @@ export const site = {
   description:
     'Pioneer HVAC is a locally owned heating and cooling company serving Northern Virginia, Washington, DC and nearby Maryland communities. The company has built its reputation over 10 years through honest recommendations, quality workmanship, fair pricing, repeat customers and referrals.',
   phone: {
-    display: '(703) 420-5038',
-    href: 'tel:+17034205038',
+    display: '(703) 703-1907',
+    href: 'tel:+17037031907',
   },
   email: {
     display: 'pioneerhvacdmv@gmail.com',

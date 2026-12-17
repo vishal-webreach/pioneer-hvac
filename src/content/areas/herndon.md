@@ -3,7 +3,7 @@ name: Herndon
 order: 28
 county: Fairfax County
 seoTitle: HVAC Repair & AC Service in Herndon, VA | Pioneer HVAC
-seoDescription: 24/7 heating and cooling repair, maintenance and installation in Herndon, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
+seoDescription: 24/7 heating and cooling repair, maintenance and installation in Herndon, VA. Master Licensed technicians, free estimates. Call (703) 703-1907.
 neighborhoods:
   - Downtown Herndon
   - Franklin Farm

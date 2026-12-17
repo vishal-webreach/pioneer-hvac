@@ -3,7 +3,7 @@ name: Sterling
 order: 3
 county: Loudoun County
 seoTitle: HVAC Repair & AC Service in Sterling, VA | Pioneer HVAC
-seoDescription: 24/7 heating and cooling repair, maintenance and installation in Sterling, VA. Master Licensed technicians, free estimates. Call (703) 420-5038.
+seoDescription: 24/7 heating and cooling repair, maintenance and installation in Sterling, VA. Master Licensed technicians, free estimates. Call (703) 703-1907.
 neighborhoods:
   - Sterling Park
   - Cascades
