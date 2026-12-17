@@ -1,6 +1,6 @@
 // Hero banner slider: moves to the next banner every few seconds, and the dots jump to a banner.
-// It pauses while the pointer or keyboard focus is on the banner, and with reduced motion it only
-// changes when a dot is used.
+// It keeps running while the pointer is over the banner, pauses only while keyboard focus is in it,
+// and with reduced motion it only changes when a dot is used.
 
 const INTERVAL = 7000;
 
@@ -47,8 +47,6 @@ function initHeroSlider(): void {
       }
     )
   );
-  slider.addEventListener('mouseenter', stop);
-  slider.addEventListener('mouseleave', start);
   slider.addEventListener('focusin', stop);
   slider.addEventListener('focusout', start);
 
